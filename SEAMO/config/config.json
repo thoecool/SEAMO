@@ -1,0 +1,39 @@
+{
+  "system": {
+    "name": "SEAMO AI Math Tutor",
+    "version": "1.0.0",
+    "debug": true,
+    "log_level": "INFO"
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "data/seamo.db",
+    "backup_enabled": true,
+    "backup_interval_hours": 24
+  },
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-4",
+    "temperature": 0.7,
+    "max_tokens": 1000,
+    "timeout": 30
+  },
+  "safety": {
+    "content_filtering": true,
+    "session_time_limit_minutes": 120,
+    "break_reminder_minutes": 30,
+    "parent_notification_enabled": true
+  },
+  "learning": {
+    "adaptive_difficulty": true,
+    "personalization_enabled": true,
+    "gamification_enabled": true,
+    "progress_tracking": true
+  },
+  "ui": {
+    "student_port": 5001,
+    "parent_port": 5002,
+    "theme": "default",
+    "language": "en"
+  }
+}

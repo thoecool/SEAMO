@@ -1,0 +1,684 @@
+{% extends "student/base.html" %}
+
+{% block title %}{{ student.name }}'s Dashboard - SEAMO{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .welcome-section {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border-radius: 25px;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .welcome-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="25" cy="25" r="3" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="2" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1.5" fill="white" opacity="0.1"/><circle cx="10" cy="90" r="2.5" fill="white" opacity="0.1"/></svg>') repeat;
+        animation: float 30s infinite linear;
+    }
+    
+    .welcome-message {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .welcome-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .quick-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .quick-action-btn {
+        background: rgba(255,255,255,0.2);
+        border: 2px solid rgba(255,255,255,0.3);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+    
+    .quick-action-btn:hover {
+        background: rgba(255,255,255,0.3);
+        transform: translateY(-3px);
+        color: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .stats-card {
+        text-align: center;
+    }
+    
+    .stat-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-weight: 600;
+    }
+    
+    .progress-card {
+        text-align: center;
+    }
+    
+    .level-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .level-badge {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-right: 1rem;
+    }
+    
+    .xp-progress {
+        flex: 1;
+        background: #e9ecef;
+        border-radius: 10px;
+        height: 20px;
+        overflow: hidden;
+        position: relative;
+    }
+    
+    .xp-fill {
+        background: linear-gradient(90deg, var(--success-color), var(--secondary-color));
+        height: 100%;
+        border-radius: 10px;
+        transition: width 1s ease;
+        position: relative;
+    }
+    
+    .xp-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(100%); }
+    }
+    
+    .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .achievement-badge {
+        background: white;
+        border: 3px solid #e9ecef;
+        border-radius: 15px;
+        padding: 1rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .achievement-badge.earned {
+        border-color: var(--warning-color);
+        background: linear-gradient(45deg, rgba(255, 235, 167, 0.3), rgba(253, 203, 110, 0.3));
+    }
+    
+    .achievement-badge:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .achievement-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .achievement-badge.earned .achievement-icon {
+        color: var(--warning-color);
+    }
+    
+    .achievement-badge:not(.earned) .achievement-icon {
+        color: #ccc;
+        filter: grayscale(100%);
+    }
+    
+    .achievement-name {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .recent-activity {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #f8f9fa;
+        transition: all 0.3s ease;
+    }
+    
+    .activity-item:hover {
+        background: #f8f9fa;
+        transform: translateX(5px);
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+        font-size: 1.2rem;
+        color: white;
+    }
+    
+    .activity-icon.success {
+        background: var(--success-color);
+    }
+    
+    .activity-icon.info {
+        background: var(--accent-color);
+    }
+    
+    .activity-icon.warning {
+        background: var(--warning-color);
+    }
+    
+    .activity-content {
+        flex: 1;
+    }
+    
+    .activity-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.25rem;
+    }
+    
+    .activity-time {
+        font-size: 0.8rem;
+        color: #666;
+    }
+    
+    .learning-topics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .topic-card {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    
+    .topic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border-color: var(--accent-color);
+    }
+    
+    .topic-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+    
+    .topic-name {
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .topic-progress {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .encouragement-section {
+        background: linear-gradient(45deg, rgba(162, 155, 254, 0.1), rgba(69, 183, 209, 0.1));
+        border: 2px solid rgba(162, 155, 254, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        margin-top: 2rem;
+    }
+    
+    .encouragement-message {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--purple-color);
+        margin-bottom: 1rem;
+    }
+    
+    .encouragement-btn {
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .encouragement-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    @media (max-width: 768px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .quick-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .level-display {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .achievements-grid {
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <div class="welcome-message">
+            Welcome back, {{ student.name }}! 🌟
+        </div>
+        <div class="welcome-subtitle">
+            Ready for another amazing math adventure?
+        </div>
+        <div class="quick-actions">
+            <a href="{{ url_for('learning_session') }}" class="quick-action-btn" id="learning-btn">
+                <i class="fas fa-play"></i> Start Learning
+            </a>
+            <a href="{{ url_for('math_games') }}" class="quick-action-btn" id="games-btn">
+                <i class="fas fa-gamepad"></i> Play Games
+            </a>
+            <a href="{{ url_for('progress_view') }}" class="quick-action-btn" id="progress-btn">
+                <i class="fas fa-chart-line"></i> View Progress
+            </a>
+        </div>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="fun-card stats-card">
+        <span class="stat-icon">🏆</span>
+        <div class="stat-number" id="problemsSolved">{{ student.total_problems_solved or 0 }}</div>
+        <div class="stat-label">Problems Solved</div>
+    </div>
+    
+    <div class="fun-card stats-card">
+        <span class="stat-icon">🔥</span>
+        <div class="stat-number" id="currentStreak">{{ student.current_streak or 0 }}</div>
+        <div class="stat-label">Day Streak</div>
+    </div>
+    
+    <div class="fun-card stats-card">
+        <span class="stat-icon">⏱️</span>
+        <div class="stat-number" id="totalSessions">{{ student.total_sessions or 0 }}</div>
+        <div class="stat-label">Learning Sessions</div>
+    </div>
+    
+    <!-- Progress Card -->
+    <div class="fun-card progress-card">
+        <h4><i class="fas fa-star"></i> Your Progress</h4>
+        <div class="level-display">
+            <div class="level-badge">
+                Level {{ student.level or 1 }}
+            </div>
+            <div class="xp-progress">
+                <div class="xp-fill" style="width: {{ student.xp_progress or 45 }}%"></div>
+            </div>
+        </div>
+        <div class="xp-display" id="xp-display">
+            <span class="xp-amount">{{ student.xp_current or 450 }}</span> XP
+        </div>
+        <div class="text-center">
+            <small class="text-muted">{{ student.xp_current or 450 }} / {{ student.xp_next_level or 1000 }} XP</small>
+        </div>
+    </div>
+    
+    <!-- Achievements -->
+    <div class="fun-card">
+        <h4><i class="fas fa-trophy"></i> Achievements</h4>
+        <div class="achievements-grid">
+            <div class="achievement-badge earned achievement" title="First Problem Solved">
+                <span class="achievement-icon">🎯</span>
+                <div class="achievement-name">First Steps</div>
+            </div>
+            <div class="achievement-badge earned achievement" title="5 Problems in a Row">
+                <span class="achievement-icon">🔥</span>
+                <div class="achievement-name">On Fire</div>
+            </div>
+            <div class="achievement-badge achievement" title="Complete 10 Sessions">
+                <span class="achievement-icon">📚</span>
+                <div class="achievement-name">Bookworm</div>
+            </div>
+            <div class="achievement-badge achievement" title="Master Addition">
+                <span class="achievement-icon">➕</span>
+                <div class="achievement-name">Add Master</div>
+            </div>
+            <div class="achievement-badge achievement" title="7 Day Streak">
+                <span class="achievement-icon">⭐</span>
+                <div class="achievement-name">Star Student</div>
+            </div>
+            <div class="achievement-badge achievement" title="Help a Friend">
+                <span class="achievement-icon">🤝</span>
+                <div class="achievement-name">Helper</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="fun-card">
+        <h4><i class="fas fa-clock"></i> Recent Activity</h4>
+        <div class="recent-activity" id="recentActivity">
+            <div class="activity-item">
+                <div class="activity-icon success">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Completed Addition Practice</div>
+                    <div class="activity-time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon info">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Earned "On Fire" Badge</div>
+                    <div class="activity-time">1 day ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon warning">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">Played Math Racing Game</div>
+                    <div class="activity-time">2 days ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Learning Topics -->
+<div class="fun-card">
+    <h4><i class="fas fa-book-open"></i> What would you like to learn today?</h4>
+    <div class="learning-topics">
+        <div class="topic-card" onclick="startTopic('addition')">
+            <span class="topic-icon">➕</span>
+            <div class="topic-name">Addition</div>
+            <div class="topic-progress">8/10 lessons completed</div>
+        </div>
+        <div class="topic-card" onclick="startTopic('subtraction')">
+            <span class="topic-icon">➖</span>
+            <div class="topic-name">Subtraction</div>
+            <div class="topic-progress">5/10 lessons completed</div>
+        </div>
+        <div class="topic-card" onclick="startTopic('multiplication')">
+            <span class="topic-icon">✖️</span>
+            <div class="topic-name">Multiplication</div>
+            <div class="topic-progress">2/10 lessons completed</div>
+        </div>
+        <div class="topic-card" onclick="startTopic('fractions')">
+            <span class="topic-icon">🍕</span>
+            <div class="topic-name">Fractions</div>
+            <div class="topic-progress">0/8 lessons completed</div>
+        </div>
+    </div>
+</div>
+
+<!-- Encouragement Section -->
+<div class="encouragement-section">
+    <div class="encouragement-message">
+        You're doing amazing! Keep up the great work! 🌟
+    </div>
+    <button class="encouragement-btn" onclick="requestEncouragement()">
+        <i class="fas fa-heart"></i> Need Some Encouragement?
+    </button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let studentData = {};
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        loadStudentData();
+        animateStats();
+        
+        // Update data every 30 seconds
+        setInterval(loadStudentData, 30000);
+    });
+    
+    function loadStudentData() {
+        fetch('/api/student_data')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    studentData = data;
+                    updateDashboard(data);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading student data:', error);
+            });
+    }
+    
+    function updateDashboard(data) {
+        // Update stats with animation
+        if (data.profile) {
+            animateNumber(document.getElementById('problemsSolved'), 
+                         parseInt(document.getElementById('problemsSolved').textContent), 
+                         data.profile.total_problems_solved || 0);
+            
+            animateNumber(document.getElementById('currentStreak'), 
+                         parseInt(document.getElementById('currentStreak').textContent), 
+                         data.profile.current_streak || 0);
+            
+            animateNumber(document.getElementById('totalSessions'), 
+                         parseInt(document.getElementById('totalSessions').textContent), 
+                         data.profile.total_sessions || 0);
+        }
+        
+        // Update recent activity
+        if (data.recent_sessions) {
+            updateRecentActivity(data.recent_sessions);
+        }
+    }
+    
+    function updateRecentActivity(sessions) {
+        const container = document.getElementById('recentActivity');
+        container.innerHTML = '';
+        
+        sessions.forEach(session => {
+            const item = document.createElement('div');
+            item.className = 'activity-item';
+            
+            const iconClass = session.completed ? 'success' : 'info';
+            const iconName = session.completed ? 'check' : 'play';
+            const timeAgo = formatTimeAgo(new Date(session.created_at));
+            
+            item.innerHTML = `
+                <div class="activity-icon ${iconClass}">
+                    <i class="fas fa-${iconName}"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">${session.topic} Session</div>
+                    <div class="activity-time">${timeAgo}</div>
+                </div>
+            `;
+            
+            container.appendChild(item);
+        });
+    }
+    
+    function formatTimeAgo(date) {
+        const now = new Date();
+        const diffMs = now - date;
+        const diffMins = Math.floor(diffMs / 60000);
+        const diffHours = Math.floor(diffMins / 60);
+        const diffDays = Math.floor(diffHours / 24);
+        
+        if (diffMins < 60) {
+            return `${diffMins} minutes ago`;
+        } else if (diffHours < 24) {
+            return `${diffHours} hours ago`;
+        } else {
+            return `${diffDays} days ago`;
+        }
+    }
+    
+    function animateStats() {
+        // Animate progress bar
+        const progressBar = document.querySelector('.xp-fill');
+        const targetWidth = progressBar.style.width;
+        progressBar.style.width = '0%';
+        
+        setTimeout(() => {
+            progressBar.style.width = targetWidth;
+        }, 500);
+        
+        // Animate achievement badges
+        const badges = document.querySelectorAll('.achievement-badge.earned');
+        badges.forEach((badge, index) => {
+            badge.style.opacity = '0';
+            badge.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                badge.style.transition = 'all 0.5s ease';
+                badge.style.opacity = '1';
+                badge.style.transform = 'scale(1)';
+            }, 200 * (index + 1));
+        });
+    }
+    
+    function startTopic(topic) {
+        showNotification(`Starting ${topic} lesson! 🚀`, 'info');
+        
+        // Redirect to learning session with topic
+        setTimeout(() => {
+            window.location.href = `/learning?topic=${topic}`;
+        }, 1000);
+    }
+    
+    // Achievement badge click handler
+    document.querySelectorAll('.achievement-badge').forEach(badge => {
+        badge.addEventListener('click', function() {
+            const title = this.getAttribute('title');
+            const isEarned = this.classList.contains('earned');
+            
+            if (isEarned) {
+                showNotification(`🏆 Achievement: ${title}`, 'success');
+            } else {
+                showNotification(`🎯 Goal: ${title}`, 'info');
+            }
+        });
+    });
+    
+    // Add hover effects to topic cards
+    document.querySelectorAll('.topic-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Add click effect to stats cards
+    document.querySelectorAll('.stats-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const statNumber = this.querySelector('.stat-number');
+            statNumber.style.animation = 'none';
+            statNumber.style.transform = 'scale(1.2)';
+            statNumber.style.color = 'var(--secondary-color)';
+            
+            setTimeout(() => {
+                statNumber.style.transform = 'scale(1)';
+                statNumber.style.color = 'var(--primary-color)';
+            }, 200);
+        });
+    });
+</script>
+{% endblock %}

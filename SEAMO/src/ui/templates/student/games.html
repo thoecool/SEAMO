@@ -1,0 +1,894 @@
+{% extends "student/base.html" %}
+
+{% block title %}Math Games - SEAMO{% endblock %}
+
+{% block extra_css %}
+<style>
+    .games-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .games-header {
+        background: linear-gradient(135deg, var(--purple-color), var(--accent-color));
+        color: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .games-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .games-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .game-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .game-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .game-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    }
+    
+    .game-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        margin: 0 auto 1.5rem;
+        position: relative;
+    }
+    
+    .game-icon.math-race {
+        background: linear-gradient(45deg, var(--danger-color), var(--orange-color));
+    }
+    
+    .game-icon.number-puzzle {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+    }
+    
+    .game-icon.fraction-builder {
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+    }
+    
+    .game-icon.geometry-quest {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    
+    .game-description {
+        color: #666;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+    
+    .game-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+    
+    .game-stat {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 0.25rem;
+    }
+    
+    .play-btn {
+        width: 100%;
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .play-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .difficulty-badge {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: white;
+    }
+    
+    .difficulty-easy {
+        background: var(--success-color);
+    }
+    
+    .difficulty-medium {
+        background: var(--warning-color);
+    }
+    
+    .difficulty-hard {
+        background: var(--danger-color);
+    }
+    
+    .game-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .game-modal.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .game-modal-content {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 800px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative;
+        transform: scale(0.8);
+        transition: all 0.3s ease;
+    }
+    
+    .game-modal.show .game-modal-content {
+        transform: scale(1);
+    }
+    
+    .close-modal {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #666;
+        transition: color 0.3s ease;
+    }
+    
+    .close-modal:hover {
+        color: var(--danger-color);
+    }
+    
+    .game-area {
+        text-align: center;
+        padding: 2rem 0;
+    }
+    
+    .game-question {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 2rem;
+    }
+    
+    .game-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .option-btn {
+        padding: 1.5rem;
+        border: 3px solid #e9ecef;
+        border-radius: 15px;
+        background: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .option-btn:hover {
+        border-color: var(--accent-color);
+        background: rgba(69, 183, 209, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .option-btn.correct {
+        border-color: var(--success-color);
+        background: rgba(150, 206, 180, 0.2);
+        color: var(--success-color);
+    }
+    
+    .option-btn.incorrect {
+        border-color: var(--danger-color);
+        background: rgba(253, 121, 168, 0.2);
+        color: var(--danger-color);
+    }
+    
+    .game-timer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+    
+    .timer-circle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+    
+    .game-score {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+    }
+    
+    .score-item {
+        text-align: center;
+    }
+    
+    .score-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .score-label {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 0.25rem;
+    }
+    
+    .game-results {
+        text-align: center;
+        padding: 2rem;
+    }
+    
+    .results-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+    
+    .results-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+    
+    .results-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+    
+    .results-stat {
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .results-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn-play-again {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-play-again:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .btn-new-game {
+        background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-new-game:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    @media (max-width: 768px) {
+        .games-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .game-options {
+            grid-template-columns: 1fr;
+        }
+        
+        .results-stats {
+            grid-template-columns: 1fr;
+        }
+        
+        .results-actions {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .games-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="games-container">
+    <!-- Games Header -->
+    <div class="games-header">
+        <div class="games-title">🎮 Math Games</div>
+        <div class="games-subtitle">Learn math while having fun with these exciting games!</div>
+    </div>
+    
+    <!-- Games Grid -->
+    <div class="games-grid">
+        <!-- Math Race Game -->
+        <div class="game-card" onclick="openGame('math-race')">
+            <div class="difficulty-badge difficulty-easy">Easy</div>
+            <div class="game-icon math-race">
+                <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <div class="game-title">Math Race</div>
+            <div class="game-description">
+                Race against time to solve as many math problems as you can! Perfect for practicing basic arithmetic.
+            </div>
+            <div class="game-stats">
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Best Score</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Times Played</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">⭐</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+            <button class="play-btn">
+                <i class="fas fa-play"></i> Play Now
+            </button>
+        </div>
+        
+        <!-- Number Puzzle Game -->
+        <div class="game-card" onclick="openGame('number-puzzle')">
+            <div class="difficulty-badge difficulty-medium">Medium</div>
+            <div class="game-icon number-puzzle">
+                <i class="fas fa-puzzle-piece"></i>
+            </div>
+            <div class="game-title">Number Puzzle</div>
+            <div class="game-description">
+                Solve challenging number puzzles and patterns. Great for developing logical thinking skills!
+            </div>
+            <div class="game-stats">
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Best Score</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Times Played</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">⭐</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+            <button class="play-btn">
+                <i class="fas fa-play"></i> Play Now
+            </button>
+        </div>
+        
+        <!-- Fraction Builder Game -->
+        <div class="game-card" onclick="openGame('fraction-builder')">
+            <div class="difficulty-badge difficulty-medium">Medium</div>
+            <div class="game-icon fraction-builder">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <div class="game-title">Fraction Builder</div>
+            <div class="game-description">
+                Build and compare fractions using visual tools. Make fractions fun and easy to understand!
+            </div>
+            <div class="game-stats">
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Best Score</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Times Played</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">⭐</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+            <button class="play-btn">
+                <i class="fas fa-play"></i> Play Now
+            </button>
+        </div>
+        
+        <!-- Geometry Quest Game -->
+        <div class="game-card" onclick="openGame('geometry-quest')">
+            <div class="difficulty-badge difficulty-hard">Hard</div>
+            <div class="game-icon geometry-quest">
+                <i class="fas fa-shapes"></i>
+            </div>
+            <div class="game-title">Geometry Quest</div>
+            <div class="game-description">
+                Explore shapes, angles, and spatial relationships in this adventure-style geometry game!
+            </div>
+            <div class="game-stats">
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Best Score</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">Times Played</div>
+                </div>
+                <div class="game-stat">
+                    <div class="stat-value">⭐</div>
+                    <div class="stat-label">Rating</div>
+                </div>
+            </div>
+            <button class="play-btn">
+                <i class="fas fa-play"></i> Play Now
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Game Modal -->
+<div class="game-modal" id="gameModal">
+    <div class="game-modal-content">
+        <button class="close-modal" onclick="closeGame()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div id="gameContent">
+            <!-- Game content will be loaded here -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentGame = null;
+    let gameTimer = null;
+    let gameScore = 0;
+    let gameQuestions = 0;
+    let gameCorrect = 0;
+    let timeLeft = 60;
+    
+    const gameData = {
+        'math-race': {
+            title: 'Math Race',
+            description: 'Solve as many problems as you can in 60 seconds!',
+            timeLimit: 60,
+            questions: [
+                { question: '5 + 3 = ?', options: ['6', '7', '8', '9'], correct: 2 },
+                { question: '12 - 4 = ?', options: ['6', '7', '8', '9'], correct: 2 },
+                { question: '6 × 2 = ?', options: ['10', '11', '12', '13'], correct: 2 },
+                { question: '15 ÷ 3 = ?', options: ['3', '4', '5', '6'], correct: 2 },
+                { question: '9 + 7 = ?', options: ['14', '15', '16', '17'], correct: 2 },
+                { question: '20 - 8 = ?', options: ['10', '11', '12', '13'], correct: 2 },
+                { question: '4 × 5 = ?', options: ['18', '19', '20', '21'], correct: 2 },
+                { question: '24 ÷ 4 = ?', options: ['5', '6', '7', '8'], correct: 1 }
+            ]
+        },
+        'number-puzzle': {
+            title: 'Number Puzzle',
+            description: 'Find the pattern and complete the sequence!',
+            timeLimit: 90,
+            questions: [
+                { question: '2, 4, 6, 8, ?', options: ['9', '10', '11', '12'], correct: 1 },
+                { question: '1, 4, 9, 16, ?', options: ['20', '24', '25', '30'], correct: 2 },
+                { question: '3, 6, 12, 24, ?', options: ['36', '42', '48', '54'], correct: 2 },
+                { question: '10, 8, 6, 4, ?', options: ['1', '2', '3', '0'], correct: 1 }
+            ]
+        },
+        'fraction-builder': {
+            title: 'Fraction Builder',
+            description: 'Compare and build fractions!',
+            timeLimit: 120,
+            questions: [
+                { question: 'Which is larger: 1/2 or 1/3?', options: ['1/2', '1/3', 'Equal', 'Cannot tell'], correct: 0 },
+                { question: '1/4 + 1/4 = ?', options: ['1/8', '2/8', '1/2', '2/4'], correct: 2 },
+                { question: 'Which equals 0.5?', options: ['1/3', '1/2', '2/3', '3/4'], correct: 1 }
+            ]
+        },
+        'geometry-quest': {
+            title: 'Geometry Quest',
+            description: 'Explore shapes and angles!',
+            timeLimit: 150,
+            questions: [
+                { question: 'How many sides does a triangle have?', options: ['2', '3', '4', '5'], correct: 1 },
+                { question: 'What is the sum of angles in a triangle?', options: ['90°', '180°', '270°', '360°'], correct: 1 },
+                { question: 'Which shape has 4 equal sides?', options: ['Rectangle', 'Triangle', 'Square', 'Circle'], correct: 2 }
+            ]
+        }
+    };
+    
+    function openGame(gameType) {
+        currentGame = gameType;
+        const game = gameData[gameType];
+        
+        if (!game) {
+            showNotification('Game not available yet!', 'error');
+            return;
+        }
+        
+        // Reset game state
+        gameScore = 0;
+        gameQuestions = 0;
+        gameCorrect = 0;
+        timeLeft = game.timeLimit;
+        
+        // Show modal
+        document.getElementById('gameModal').classList.add('show');
+        
+        // Load game content
+        loadGameContent(game);
+        
+        // Start game
+        startGame();
+    }
+    
+    function closeGame() {
+        document.getElementById('gameModal').classList.remove('show');
+        
+        if (gameTimer) {
+            clearInterval(gameTimer);
+            gameTimer = null;
+        }
+        
+        currentGame = null;
+    }
+    
+    function loadGameContent(game) {
+        const content = document.getElementById('gameContent');
+        
+        content.innerHTML = `
+            <div class="text-center mb-4">
+                <h2>${game.title}</h2>
+                <p>${game.description}</p>
+            </div>
+            
+            <div class="game-timer">
+                <div class="timer-circle" id="timerDisplay">${timeLeft}</div>
+                <div>seconds left</div>
+            </div>
+            
+            <div class="game-score">
+                <div class="score-item">
+                    <div class="score-value" id="currentScore">${gameScore}</div>
+                    <div class="score-label">Score</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-value" id="questionsAnswered">${gameQuestions}</div>
+                    <div class="score-label">Questions</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-value" id="correctAnswers">${gameCorrect}</div>
+                    <div class="score-label">Correct</div>
+                </div>
+            </div>
+            
+            <div class="game-area" id="gameArea">
+                <!-- Game questions will appear here -->
+            </div>
+        `;
+    }
+    
+    function startGame() {
+        const game = gameData[currentGame];
+        
+        // Start timer
+        gameTimer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timerDisplay').textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }, 1000);
+        
+        // Load first question
+        loadNextQuestion();
+    }
+    
+    function loadNextQuestion() {
+        const game = gameData[currentGame];
+        const questions = game.questions;
+        
+        if (questions.length === 0) {
+            endGame();
+            return;
+        }
+        
+        // Get random question
+        const questionIndex = Math.floor(Math.random() * questions.length);
+        const question = questions[questionIndex];
+        
+        const gameArea = document.getElementById('gameArea');
+        gameArea.innerHTML = `
+            <div class="game-question">${question.question}</div>
+            <div class="game-options">
+                ${question.options.map((option, index) => 
+                    `<button class="option-btn" onclick="selectAnswer(${index}, ${question.correct})">
+                        ${option}
+                    </button>`
+                ).join('')}
+            </div>
+        `;
+    }
+    
+    function selectAnswer(selected, correct) {
+        const options = document.querySelectorAll('.option-btn');
+        
+        // Disable all options
+        options.forEach(btn => btn.style.pointerEvents = 'none');
+        
+        // Show correct/incorrect
+        options[selected].classList.add(selected === correct ? 'correct' : 'incorrect');
+        if (selected !== correct) {
+            options[correct].classList.add('correct');
+        }
+        
+        // Update stats
+        gameQuestions++;
+        if (selected === correct) {
+            gameCorrect++;
+            gameScore += 10;
+            showNotification('Correct! +10 points', 'success');
+        } else {
+            showNotification('Oops! Try the next one!', 'error');
+        }
+        
+        // Update display
+        document.getElementById('currentScore').textContent = gameScore;
+        document.getElementById('questionsAnswered').textContent = gameQuestions;
+        document.getElementById('correctAnswers').textContent = gameCorrect;
+        
+        // Load next question after delay
+        setTimeout(() => {
+            loadNextQuestion();
+        }, 1500);
+    }
+    
+    function endGame() {
+        if (gameTimer) {
+            clearInterval(gameTimer);
+            gameTimer = null;
+        }
+        
+        const accuracy = gameQuestions > 0 ? Math.round((gameCorrect / gameQuestions) * 100) : 0;
+        const performance = accuracy >= 80 ? 'Excellent!' : accuracy >= 60 ? 'Good job!' : 'Keep practicing!';
+        const emoji = accuracy >= 80 ? '🏆' : accuracy >= 60 ? '🎉' : '💪';
+        
+        const gameArea = document.getElementById('gameArea');
+        gameArea.innerHTML = `
+            <div class="game-results">
+                <div class="results-icon">${emoji}</div>
+                <div class="results-title">${performance}</div>
+                <p>You completed the ${gameData[currentGame].title} game!</p>
+                
+                <div class="results-stats">
+                    <div class="results-stat">
+                        <div class="stat-value">${gameScore}</div>
+                        <div class="stat-label">Final Score</div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="stat-value">${gameCorrect}/${gameQuestions}</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="results-stat">
+                        <div class="stat-value">${accuracy}%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button class="btn-play-again" onclick="restartGame()">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                    <button class="btn-new-game" onclick="closeGame()">
+                        <i class="fas fa-home"></i> Choose New Game
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        // Save game stats (would normally save to backend)
+        saveGameStats();
+    }
+    
+    function restartGame() {
+        const game = gameData[currentGame];
+        
+        // Reset game state
+        gameScore = 0;
+        gameQuestions = 0;
+        gameCorrect = 0;
+        timeLeft = game.timeLimit;
+        
+        // Reload game content
+        loadGameContent(game);
+        
+        // Start game
+        startGame();
+    }
+    
+    function saveGameStats() {
+        // In a real implementation, this would save to the backend
+        const stats = {
+            game: currentGame,
+            score: gameScore,
+            questions: gameQuestions,
+            correct: gameCorrect,
+            timestamp: new Date().toISOString()
+        };
+        
+        console.log('Game stats:', stats);
+        
+        // Update local storage for demo
+        const savedStats = JSON.parse(localStorage.getItem('gameStats') || '{}');
+        if (!savedStats[currentGame]) {
+            savedStats[currentGame] = { bestScore: 0, timesPlayed: 0 };
+        }
+        
+        savedStats[currentGame].timesPlayed++;
+        if (gameScore > savedStats[currentGame].bestScore) {
+            savedStats[currentGame].bestScore = gameScore;
+        }
+        
+        localStorage.setItem('gameStats', JSON.stringify(savedStats));
+    }
+    
+    // Load saved stats on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadSavedStats();
+    });
+    
+    function loadSavedStats() {
+        const savedStats = JSON.parse(localStorage.getItem('gameStats') || '{}');
+        
+        Object.keys(savedStats).forEach(gameType => {
+            const gameCard = document.querySelector(`[onclick="openGame('${gameType}')"]`);
+            if (gameCard) {
+                const stats = savedStats[gameType];
+                const statValues = gameCard.querySelectorAll('.stat-value');
+                if (statValues.length >= 2) {
+                    statValues[0].textContent = stats.bestScore;
+                    statValues[1].textContent = stats.timesPlayed;
+                }
+            }
+        });
+    }
+    
+    // Close modal when clicking outside
+    document.getElementById('gameModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeGame();
+        }
+    });
+    
+    // Prevent closing during active game
+    window.addEventListener('beforeunload', function(e) {
+        if (currentGame && gameTimer) {
+            e.preventDefault();
+            e.returnValue = 'You have an active game. Are you sure you want to leave?';
+        }
+    });
+</script>
+{% endblock %}

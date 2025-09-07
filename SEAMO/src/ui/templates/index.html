@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - SEAMO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SEAMO Parent Dashboard</h1>
+            <p>Monitor and support your child's learning journey</p>
+        </header>
+        
+        <main>
+            <div class="welcome-section">
+                <h2>Welcome to SEAMO</h2>
+                <p>Get insights into your child's learning progress, safety, and achievements.</p>
+                
+                <div class="action-buttons">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login to Dashboard</a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Go to Dashboard</a>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Real-time Monitoring</h3>
+                    <p>Track your child's learning sessions and progress in real-time.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Safety Alerts</h3>
+                    <p>Receive immediate notifications about safety concerns.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Progress Insights</h3>
+                    <p>View detailed analytics and learning patterns.</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 SEAMO - Smart Educational AI Math Optimizer</p>
+        </footer>
+    </div>
+</body>
+</html>

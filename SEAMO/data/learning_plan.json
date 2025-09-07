@@ -1,0 +1,370 @@
+{
+  "learning_plan_metadata": {
+    "version": "1.0",
+    "created_date": "2024-01-15",
+    "target_audience": "6-year-old SEAMO Grade 1/2 preparation",
+    "total_duration_weeks": 12,
+    "sessions_per_week": 4,
+    "session_duration_minutes": 15,
+    "adaptive_pathways": true,
+    "prerequisite_checking": true
+  },
+  "learning_phases": {
+    "foundation_phase": {
+      "id": "phase_001",
+      "name": "Foundation Building",
+      "description": "Establish core mathematical concepts and number sense",
+      "duration_weeks": 4,
+      "topics": ["counting_and_numbers", "basic_addition", "shapes_and_patterns"],
+      "success_criteria": {
+        "minimum_accuracy": 80,
+        "concepts_mastered": 3,
+        "engagement_threshold": 12
+      }
+    },
+    "development_phase": {
+      "id": "phase_002",
+      "name": "Skill Development",
+      "description": "Build upon foundation with more complex operations",
+      "duration_weeks": 4,
+      "topics": ["basic_subtraction", "measurement_comparison", "time_and_sequence"],
+      "success_criteria": {
+        "minimum_accuracy": 85,
+        "concepts_mastered": 3,
+        "engagement_threshold": 13
+      }
+    },
+    "mastery_phase": {
+      "id": "phase_003",
+      "name": "Advanced Problem Solving",
+      "description": "Apply learned concepts to complex reasoning problems",
+      "duration_weeks": 4,
+      "topics": ["logical_reasoning", "problem_solving"],
+      "success_criteria": {
+        "minimum_accuracy": 90,
+        "concepts_mastered": 2,
+        "engagement_threshold": 15
+      }
+    }
+  },
+  "learning_pathways": {
+    "standard_pathway": {
+      "id": "pathway_standard",
+      "name": "Standard Learning Path",
+      "description": "Recommended sequence for typical learners",
+      "sequence": [
+        {
+          "week": 1,
+          "topics": ["counting_and_numbers"],
+          "subtopics": ["basic_counting"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Master counting 1-20",
+            "Recognize written numbers",
+            "Understand one-to-one correspondence"
+          ]
+        },
+        {
+          "week": 2,
+          "topics": ["counting_and_numbers"],
+          "subtopics": ["number_comparison"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Compare numbers using greater/less than",
+            "Order numbers from smallest to largest"
+          ]
+        },
+        {
+          "week": 3,
+          "topics": ["basic_addition"],
+          "subtopics": ["addition_within_10"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Add single-digit numbers with sum ≤ 10",
+            "Understand addition as combining"
+          ]
+        },
+        {
+          "week": 4,
+          "topics": ["shapes_and_patterns"],
+          "subtopics": ["basic_shapes", "simple_patterns"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Identify basic 2D shapes",
+            "Recognize and continue simple patterns"
+          ]
+        },
+        {
+          "week": 5,
+          "topics": ["basic_addition"],
+          "subtopics": ["addition_within_20"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Add numbers with sums up to 20",
+            "Use counting strategies for larger additions"
+          ]
+        },
+        {
+          "week": 6,
+          "topics": ["basic_subtraction"],
+          "subtopics": ["subtraction_within_10"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Subtract single-digit numbers",
+            "Understand subtraction as taking away"
+          ]
+        },
+        {
+          "week": 7,
+          "topics": ["measurement_comparison"],
+          "subtopics": ["size_comparison"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Compare objects by size",
+            "Use comparative language correctly"
+          ]
+        },
+        {
+          "week": 8,
+          "topics": ["time_and_sequence"],
+          "subtopics": ["daily_sequence"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Order daily activities correctly",
+            "Understand before/after concepts"
+          ]
+        },
+        {
+          "week": 9,
+          "topics": ["logical_reasoning"],
+          "subtopics": ["simple_logic"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Solve simple logic puzzles",
+            "Use elimination strategies"
+          ]
+        },
+        {
+          "week": 10,
+          "topics": ["problem_solving"],
+          "subtopics": ["word_problems"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Break down multi-step problems",
+            "Apply multiple operations"
+          ]
+        },
+        {
+          "week": 11,
+          "topics": ["review_and_integration"],
+          "subtopics": ["mixed_practice"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Integrate all learned concepts",
+            "Solve SEAMO-style problems"
+          ]
+        },
+        {
+          "week": 12,
+          "topics": ["assessment_and_mastery"],
+          "subtopics": ["final_assessment"],
+          "estimated_sessions": 4,
+          "learning_objectives": [
+            "Demonstrate mastery of all topics",
+            "Complete practice SEAMO exam"
+          ]
+        }
+      ]
+    },
+    "accelerated_pathway": {
+      "id": "pathway_accelerated",
+      "name": "Accelerated Learning Path",
+      "description": "Faster progression for advanced learners",
+      "trigger_conditions": {
+        "accuracy_threshold": 95,
+        "completion_speed": "fast",
+        "engagement_level": "high"
+      },
+      "modifications": {
+        "skip_basic_review": true,
+        "combine_related_topics": true,
+        "add_challenge_problems": true,
+        "reduce_duration_weeks": 10
+      }
+    },
+    "remedial_pathway": {
+      "id": "pathway_remedial",
+      "name": "Supportive Learning Path",
+      "description": "Additional support for struggling learners",
+      "trigger_conditions": {
+        "accuracy_threshold": 60,
+        "completion_speed": "slow",
+        "engagement_level": "low"
+      },
+      "modifications": {
+        "add_prerequisite_review": true,
+        "increase_practice_problems": true,
+        "provide_additional_hints": true,
+        "extend_duration_weeks": 16
+      }
+    }
+  },
+  "dependency_graph": {
+    "counting_and_numbers": {
+      "prerequisites": [],
+      "enables": ["basic_addition", "basic_subtraction", "measurement_comparison", "time_and_sequence"]
+    },
+    "basic_addition": {
+      "prerequisites": ["counting_and_numbers"],
+      "enables": ["basic_subtraction", "problem_solving"]
+    },
+    "basic_subtraction": {
+      "prerequisites": ["counting_and_numbers", "basic_addition"],
+      "enables": ["problem_solving"]
+    },
+    "shapes_and_patterns": {
+      "prerequisites": ["counting_and_numbers"],
+      "enables": ["logical_reasoning"]
+    },
+    "measurement_comparison": {
+      "prerequisites": ["counting_and_numbers"],
+      "enables": ["logical_reasoning"]
+    },
+    "time_and_sequence": {
+      "prerequisites": ["counting_and_numbers"],
+      "enables": ["logical_reasoning"]
+    },
+    "logical_reasoning": {
+      "prerequisites": ["counting_and_numbers", "shapes_and_patterns"],
+      "enables": ["problem_solving"]
+    },
+    "problem_solving": {
+      "prerequisites": ["basic_addition", "basic_subtraction", "logical_reasoning"],
+      "enables": []
+    }
+  },
+  "adaptive_rules": {
+    "mastery_criteria": {
+      "accuracy_threshold": 90,
+      "consecutive_correct": 3,
+      "explanation_quality": "good",
+      "time_efficiency": "appropriate"
+    },
+    "advancement_rules": {
+      "prerequisite_mastery_required": true,
+      "minimum_session_completion": 0.8,
+      "engagement_maintenance": true
+    },
+    "remediation_triggers": {
+      "accuracy_below": 60,
+      "consecutive_incorrect": 3,
+      "engagement_drop": true,
+      "time_exceeded": true
+    },
+    "difficulty_adjustment": {
+      "increase_conditions": {
+        "accuracy_above": 95,
+        "fast_completion": true,
+        "high_confidence": true
+      },
+      "decrease_conditions": {
+        "accuracy_below": 70,
+        "slow_completion": true,
+        "low_confidence": true
+      }
+    }
+  },
+  "assessment_checkpoints": {
+    "weekly_assessments": {
+      "frequency": "weekly",
+      "format": "mixed_problems",
+      "duration_minutes": 10,
+      "passing_score": 80
+    },
+    "phase_assessments": {
+      "frequency": "end_of_phase",
+      "format": "comprehensive_review",
+      "duration_minutes": 20,
+      "passing_score": 85
+    },
+    "final_assessment": {
+      "frequency": "end_of_program",
+      "format": "seamo_practice_exam",
+      "duration_minutes": 30,
+      "passing_score": 90
+    }
+  },
+  "engagement_strategies": {
+    "gamification_elements": {
+      "points_system": {
+        "correct_answer": 10,
+        "good_explanation": 5,
+        "session_completion": 20,
+        "streak_bonus": 15
+      },
+      "achievement_badges": [
+        "Number Master",
+        "Addition Expert",
+        "Pattern Detective",
+        "Problem Solver",
+        "Logic Champion"
+      ],
+      "progress_visualization": {
+        "learning_tree": true,
+        "progress_bar": true,
+        "skill_meters": true
+      }
+    },
+    "motivation_techniques": {
+      "positive_reinforcement": {
+        "celebration_animations": true,
+        "encouraging_messages": true,
+        "progress_celebrations": true
+      },
+      "personalization": {
+        "avatar_customization": true,
+        "theme_selection": true,
+        "interest_based_problems": true
+      }
+    }
+  },
+  "parent_involvement": {
+    "progress_reports": {
+      "frequency": "weekly",
+      "content": [
+        "Topics covered",
+        "Accuracy scores",
+        "Time spent learning",
+        "Areas of strength",
+        "Areas needing support"
+      ]
+    },
+    "home_activities": {
+      "suggested_practice": true,
+      "real_world_applications": true,
+      "family_math_games": true
+    },
+    "communication_channels": {
+      "dashboard_access": true,
+      "email_updates": true,
+      "milestone_notifications": true
+    }
+  },
+  "learning_analytics": {
+    "tracked_metrics": [
+      "session_duration",
+      "problem_completion_time",
+      "accuracy_by_topic",
+      "hint_usage_frequency",
+      "engagement_indicators",
+      "learning_velocity",
+      "retention_rates"
+    ],
+    "adaptation_algorithms": {
+      "difficulty_adjustment": "dynamic_difficulty_adjustment",
+      "content_sequencing": "prerequisite_based_sequencing",
+      "remediation_triggers": "multi_factor_analysis",
+      "engagement_optimization": "reinforcement_learning"
+    }
+  }
+}

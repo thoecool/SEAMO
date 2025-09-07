@@ -1,0 +1,959 @@
+{% extends "student/base.html" %}
+
+{% block title %}My Progress - SEAMO{% endblock %}
+
+{% block extra_css %}
+<style>
+    .progress-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .progress-header {
+        background: linear-gradient(135deg, var(--success-color), var(--secondary-color));
+        color: white;
+        border-radius: 20px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .progress-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+    }
+    
+    .stat-card.problems::before {
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    }
+    
+    .stat-card.time::before {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+    }
+    
+    .stat-card.streak::before {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+    }
+    
+    .stat-card.level::before {
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: white;
+        margin: 0 auto 1rem;
+    }
+    
+    .stat-icon.problems {
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    }
+    
+    .stat-icon.time {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+    }
+    
+    .stat-icon.streak {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+    }
+    
+    .stat-icon.level {
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-change {
+        font-size: 0.9rem;
+        font-weight: 600;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+    }
+    
+    .stat-change.positive {
+        background: rgba(150, 206, 180, 0.2);
+        color: var(--success-color);
+    }
+    
+    .stat-change.neutral {
+        background: rgba(108, 117, 125, 0.2);
+        color: #6c757d;
+    }
+    
+    .progress-sections {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .main-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .progress-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+    }
+    
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: between;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f8f9fa;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .topics-progress {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .topic-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .topic-item:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+    
+    .topic-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: white;
+        flex-shrink: 0;
+    }
+    
+    .topic-icon.addition {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+    }
+    
+    .topic-icon.subtraction {
+        background: linear-gradient(45deg, var(--danger-color), var(--orange-color));
+    }
+    
+    .topic-icon.multiplication {
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+    }
+    
+    .topic-icon.division {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+    }
+    
+    .topic-icon.fractions {
+        background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    }
+    
+    .topic-info {
+        flex: 1;
+    }
+    
+    .topic-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+    }
+    
+    .topic-progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    
+    .topic-progress-fill {
+        height: 100%;
+        background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+    
+    .topic-stats {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .topic-percentage {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .achievements-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .achievements-card {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+    }
+    
+    .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .achievement-item {
+        text-align: center;
+        padding: 1rem;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .achievement-item.earned {
+        background: linear-gradient(45deg, rgba(150, 206, 180, 0.2), rgba(78, 205, 196, 0.2));
+        border: 2px solid var(--success-color);
+    }
+    
+    .achievement-item.locked {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        opacity: 0.6;
+    }
+    
+    .achievement-item:hover {
+        transform: scale(1.05);
+    }
+    
+    .achievement-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .achievement-name {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .recent-activity {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        color: white;
+        flex-shrink: 0;
+    }
+    
+    .activity-icon.solved {
+        background: var(--success-color);
+    }
+    
+    .activity-icon.game {
+        background: var(--purple-color);
+    }
+    
+    .activity-icon.achievement {
+        background: var(--warning-color);
+    }
+    
+    .activity-info {
+        flex: 1;
+    }
+    
+    .activity-text {
+        font-size: 0.9rem;
+        color: #333;
+        margin-bottom: 0.25rem;
+    }
+    
+    .activity-time {
+        font-size: 0.8rem;
+        color: #666;
+    }
+    
+    .chart-container {
+        position: relative;
+        height: 300px;
+        margin-top: 1rem;
+    }
+    
+    .level-progress {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .level-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .current-level {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .level-label {
+        font-size: 1.2rem;
+        color: #666;
+    }
+    
+    .xp-progress {
+        margin: 1rem 0;
+    }
+    
+    .xp-bar {
+        width: 100%;
+        height: 20px;
+        background: #e9ecef;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    
+    .xp-fill {
+        height: 100%;
+        background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        border-radius: 10px;
+        transition: width 0.3s ease;
+    }
+    
+    .xp-text {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .progress-sections {
+            grid-template-columns: 1fr;
+        }
+        
+        .achievements-sidebar {
+            order: -1;
+        }
+        
+        .achievements-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        
+        .progress-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="progress-container">
+    <!-- Progress Header -->
+    <div class="progress-header">
+        <div class="progress-title">📊 My Progress</div>
+        <div class="progress-subtitle">Track your amazing math learning journey!</div>
+    </div>
+    
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card problems">
+            <div class="stat-icon problems">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <div class="stat-value" id="totalProblems">127</div>
+            <div class="stat-label">Problems Solved</div>
+            <div class="stat-change positive">+12 this week</div>
+        </div>
+        
+        <div class="stat-card time">
+            <div class="stat-icon time">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-value" id="totalTime">8.5</div>
+            <div class="stat-label">Hours Learned</div>
+            <div class="stat-change positive">+2.3 this week</div>
+        </div>
+        
+        <div class="stat-card streak">
+            <div class="stat-icon streak">
+                <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-value" id="currentStreak">5</div>
+            <div class="stat-label">Day Streak</div>
+            <div class="stat-change neutral">Keep it up!</div>
+        </div>
+        
+        <div class="stat-card level">
+            <div class="stat-icon level">
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-value" id="currentLevel">7</div>
+            <div class="stat-label">Current Level</div>
+            <div class="stat-change positive">Level up soon!</div>
+        </div>
+    </div>
+    
+    <!-- Progress Sections -->
+    <div class="progress-sections">
+        <!-- Main Progress -->
+        <div class="main-progress">
+            <!-- Topics Progress -->
+            <div class="progress-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-book"></i>
+                        Learning Topics
+                    </div>
+                </div>
+                
+                <div class="topics-progress">
+                    <div class="topic-item">
+                        <div class="topic-icon addition">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">Addition</div>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="topic-stats">
+                                <span>42 problems solved</span>
+                                <span>•</span>
+                                <span>Last practiced: Today</span>
+                            </div>
+                        </div>
+                        <div class="topic-percentage">85%</div>
+                    </div>
+                    
+                    <div class="topic-item">
+                        <div class="topic-icon subtraction">
+                            <i class="fas fa-minus"></i>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">Subtraction</div>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: 72%"></div>
+                            </div>
+                            <div class="topic-stats">
+                                <span>35 problems solved</span>
+                                <span>•</span>
+                                <span>Last practiced: Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="topic-percentage">72%</div>
+                    </div>
+                    
+                    <div class="topic-item">
+                        <div class="topic-icon multiplication">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">Multiplication</div>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: 58%"></div>
+                            </div>
+                            <div class="topic-stats">
+                                <span>28 problems solved</span>
+                                <span>•</span>
+                                <span>Last practiced: 2 days ago</span>
+                            </div>
+                        </div>
+                        <div class="topic-percentage">58%</div>
+                    </div>
+                    
+                    <div class="topic-item">
+                        <div class="topic-icon division">
+                            <i class="fas fa-divide"></i>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">Division</div>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: 34%"></div>
+                            </div>
+                            <div class="topic-stats">
+                                <span>15 problems solved</span>
+                                <span>•</span>
+                                <span>Last practiced: 1 week ago</span>
+                            </div>
+                        </div>
+                        <div class="topic-percentage">34%</div>
+                    </div>
+                    
+                    <div class="topic-item">
+                        <div class="topic-icon fractions">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="topic-info">
+                            <div class="topic-name">Fractions</div>
+                            <div class="topic-progress-bar">
+                                <div class="topic-progress-fill" style="width: 12%"></div>
+                            </div>
+                            <div class="topic-stats">
+                                <span>7 problems solved</span>
+                                <span>•</span>
+                                <span>Last practiced: Never</span>
+                            </div>
+                        </div>
+                        <div class="topic-percentage">12%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Chart -->
+            <div class="progress-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        Weekly Performance
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="achievements-sidebar">
+            <!-- Level Progress -->
+            <div class="achievements-card">
+                <div class="card-title">
+                    <i class="fas fa-trophy"></i>
+                    Level Progress
+                </div>
+                
+                <div class="level-progress">
+                    <div class="level-info">
+                        <div class="current-level">7</div>
+                        <div class="level-label">Math Explorer</div>
+                    </div>
+                    
+                    <div class="xp-progress">
+                        <div class="xp-bar">
+                            <div class="xp-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="xp-text">
+                            <span>650 XP</span>
+                            <span>1000 XP to Level 8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="achievements-card">
+                <div class="card-title">
+                    <i class="fas fa-medal"></i>
+                    Achievements
+                </div>
+                
+                <div class="achievements-grid">
+                    <div class="achievement-item earned" title="First Problem Solved">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-name">First Steps</div>
+                    </div>
+                    
+                    <div class="achievement-item earned" title="10 Problems Solved">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-name">On Fire</div>
+                    </div>
+                    
+                    <div class="achievement-item earned" title="5 Day Streak">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-name">Streak Master</div>
+                    </div>
+                    
+                    <div class="achievement-item earned" title="Perfect Game Score">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-name">Perfect Game</div>
+                    </div>
+                    
+                    <div class="achievement-item locked" title="50 Problems Solved">
+                        <div class="achievement-icon">🌟</div>
+                        <div class="achievement-name">Math Star</div>
+                    </div>
+                    
+                    <div class="achievement-item locked" title="Complete All Topics">
+                        <div class="achievement-icon">👑</div>
+                        <div class="achievement-name">Math King</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="achievements-card">
+                <div class="card-title">
+                    <i class="fas fa-history"></i>
+                    Recent Activity
+                </div>
+                
+                <div class="recent-activity">
+                    <div class="activity-item">
+                        <div class="activity-icon solved">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-text">Solved 5 addition problems</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon game">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-text">Played Math Race game</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon achievement">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-text">Earned "Streak Master" achievement</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon solved">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-text">Completed subtraction session</div>
+                            <div class="activity-time">3 days ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-icon game">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="activity-info">
+                            <div class="activity-text">High score in Number Puzzle</div>
+                            <div class="activity-time">1 week ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeProgressPage();
+        loadPerformanceChart();
+        animateProgressBars();
+        loadProgressData();
+    });
+    
+    function initializeProgressPage() {
+        // Add click handlers for topic items
+        document.querySelectorAll('.topic-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const topicName = this.querySelector('.topic-name').textContent;
+                showNotification(`Let's practice ${topicName}!`, 'info');
+                // In a real app, this would navigate to the topic
+            });
+        });
+        
+        // Add hover effects for achievement items
+        document.querySelectorAll('.achievement-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const title = this.getAttribute('title');
+                if (title) {
+                    // Could show tooltip here
+                }
+            });
+        });
+    }
+    
+    function loadPerformanceChart() {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        // Sample data - in real app, this would come from the backend
+        const data = {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Problems Solved',
+                data: [8, 12, 6, 15, 10, 18, 14],
+                borderColor: 'rgb(69, 183, 209)',
+                backgroundColor: 'rgba(69, 183, 209, 0.1)',
+                tension: 0.4,
+                fill: true
+            }, {
+                label: 'Accuracy %',
+                data: [85, 92, 78, 88, 95, 82, 90],
+                borderColor: 'rgb(150, 206, 180)',
+                backgroundColor: 'rgba(150, 206, 180, 0.1)',
+                tension: 0.4,
+                fill: true,
+                yAxisID: 'y1'
+            }]
+        };
+        
+        const config = {
+            type: 'line',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Problems Solved'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: 'Accuracy (%)'
+                        },
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        };
+        
+        new Chart(ctx, config);
+    }
+    
+    function animateProgressBars() {
+        const progressBars = document.querySelectorAll('.topic-progress-fill, .xp-fill');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                    
+                    observer.unobserve(bar);
+                }
+            });
+        });
+        
+        progressBars.forEach(bar => observer.observe(bar));
+    }
+    
+    function loadProgressData() {
+        // In a real app, this would fetch data from the backend
+        // For now, we'll simulate loading with some animations
+        
+        setTimeout(() => {
+            animateNumbers();
+        }, 500);
+    }
+    
+    function animateNumbers() {
+        const numberElements = [
+            { element: document.getElementById('totalProblems'), target: 127 },
+            { element: document.getElementById('totalTime'), target: 8.5, decimal: true },
+            { element: document.getElementById('currentStreak'), target: 5 },
+            { element: document.getElementById('currentLevel'), target: 7 }
+        ];
+        
+        numberElements.forEach(({ element, target, decimal }) => {
+            if (element) {
+                animateNumber(element, 0, target, 1000, decimal);
+            }
+        });
+    }
+    
+    function animateNumber(element, start, end, duration, decimal = false) {
+        const startTime = performance.now();
+        
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            
+            const current = start + (end - start) * easeOutCubic(progress);
+            
+            if (decimal) {
+                element.textContent = current.toFixed(1);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+            
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
+        }
+        
+        requestAnimationFrame(update);
+    }
+    
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+    
+    // Handle topic clicks
+    function practiceTopicClick(topicName) {
+        showNotification(`Starting ${topicName} practice session!`, 'success');
+        // In a real app, this would navigate to the learning session
+        setTimeout(() => {
+            window.location.href = `/learning?topic=${topicName.toLowerCase()}`;
+        }, 1000);
+    }
+    
+    // Handle achievement clicks
+    function showAchievementDetails(achievementName, description) {
+        showNotification(`${achievementName}: ${description}`, 'info');
+    }
+    
+    // Update progress data periodically (in a real app)
+    function updateProgressData() {
+        // This would fetch fresh data from the backend
+        console.log('Updating progress data...');
+    }
+    
+    // Set up periodic updates
+    setInterval(updateProgressData, 30000); // Update every 30 seconds
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{
+  "grade_7": {
+    "topics": [
+      {
+        "id": "basic_algebra",
+        "name": "Basic Algebra",
+        "description": "Introduction to algebraic expressions and equations",
+        "difficulty_levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "prerequisites": [],
+        "learning_objectives": [
+          "Solve simple linear equations",
+          "Understand variables and expressions",
+          "Apply algebraic thinking to word problems"
+        ]
+      },
+      {
+        "id": "fractions",
+        "name": "Fractions",
+        "description": "Working with fractions, decimals, and percentages",
+        "difficulty_levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "prerequisites": [],
+        "learning_objectives": [
+          "Add and subtract fractions",
+          "Multiply and divide fractions",
+          "Convert between fractions, decimals, and percentages"
+        ]
+      },
+      {
+        "id": "geometry",
+        "name": "Geometry",
+        "description": "Basic geometric shapes, area, and perimeter",
+        "difficulty_levels": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "prerequisites": [],
+        "learning_objectives": [
+          "Calculate area and perimeter of basic shapes",
+          "Understand geometric properties",
+          "Apply geometric concepts to real-world problems"
+        ]
+      }
+    ]
+  }
+}

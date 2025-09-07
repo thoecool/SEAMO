@@ -1,0 +1,42 @@
+{
+  "grade_7": {
+    "sequence": [
+      {
+        "topic": "basic_algebra",
+        "difficulty": "easy",
+        "estimated_time": 30
+      },
+      {
+        "topic": "fractions",
+        "difficulty": "easy",
+        "estimated_time": 45
+      },
+      {
+        "topic": "geometry",
+        "difficulty": "easy",
+        "estimated_time": 40
+      },
+      {
+        "topic": "basic_algebra",
+        "difficulty": "medium",
+        "estimated_time": 45
+      },
+      {
+        "topic": "fractions",
+        "difficulty": "medium",
+        "estimated_time": 50
+      },
+      {
+        "topic": "geometry",
+        "difficulty": "medium",
+        "estimated_time": 45
+      }
+    ],
+    "adaptive_rules": {
+      "success_threshold": 0.8,
+      "difficulty_increase_condition": "3_consecutive_correct",
+      "difficulty_decrease_condition": "2_consecutive_incorrect",
+      "topic_mastery_threshold": 0.85
+    }
+  }
+}

@@ -1,0 +1,165 @@
+SEAMO Setup Log - 2025-09-07 15:48:05
+============================================================
+
+[15:47:54] INFO: 
+--- Checking Python version ---
+[15:47:54] INFO: Checking Python version...
+[15:47:54] SUCCESS: Python 3.13.1 - Compatible [OK]
+[15:47:54] INFO: 
+--- Installing dependencies ---
+[15:47:54] INFO: Installing dependencies...
+[15:48:05] ERROR: Failed to install dependencies: ERROR: Exception:
+Traceback (most recent call last):
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\cli\base_command.py", line 107, in _run_wrapper
+    status = _inner_run()
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\cli\base_command.py", line 98, in _inner_run
+    return self.run(options, args)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\cli\req_command.py", line 71, in wrapper
+    return func(self, options, args)
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\commands\install.py", line 393, in run
+    requirement_set = resolver.resolve(
+        reqs, check_supported_wheels=not options.target_dir
+    )
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 98, in resolve
+    result = self._result = resolver.resolve(
+                            ~~~~~~~~~~~~~~~~^
+        collected.requirements, max_rounds=limit_how_complex_resolution_can_be
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 596, in resolve
+    state = resolution.resolve(requirements, max_rounds=max_rounds)
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 429, in resolve
+    self._add_to_criteria(self.state.criteria, r, parent=None)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 150, in _add_to_criteria
+    if not criterion.candidates:
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\resolvelib\structs.py", line 194, in __bool__
+    return bool(self._sequence)
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 165, in __bool__
+    self._bool = any(self)
+                 ~~~^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 149, in <genexpr>
+    return (c for c in iterator if id(c) not in self._incompatible_ids)
+                       ^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 39, in _iter_built
+    candidate = func()
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 180, in _make_candidate_from_link
+    base: BaseCandidate | None = self._make_base_candidate_from_link(
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        link, template, name, version
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 226, in _make_base_candidate_from_link
+    self._link_candidate_cache[link] = LinkCandidate(
+                                       ~~~~~~~~~~~~~^
+        link,
+        ^^^^^
+    ...<3 lines>...
+        version=version,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 309, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        link=link,
+        ^^^^^^^^^^
+    ...<4 lines>...
+        version=version,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 162, in __init__
+    self.dist = self._prepare()
+                ~~~~~~~~~~~~~^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 239, in _prepare
+    dist = self._prepare_distribution()
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\resolution\resolvelib\candidates.py", line 320, in _prepare_distribution
+    return preparer.prepare_linked_requirement(self._ireq, parallel_builds=True)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\operations\prepare.py", line 537, in prepare_linked_requirement
+    return self._prepare_linked_requirement(req, parallel_builds)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\operations\prepare.py", line 652, in _prepare_linked_requirement
+    dist = _get_prepared_distribution(
+        req,
+    ...<3 lines>...
+        self.check_build_deps,
+    )
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\operations\prepare.py", line 77, in _get_prepared_distribution
+    abstract_dist.prepare_distribution_metadata(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        build_env_installer, build_isolation, check_build_deps
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\distributions\sdist.py", line 59, in prepare_distribution_metadata
+    self._install_build_reqs(build_env_installer)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\distributions\sdist.py", line 133, in _install_build_reqs
+    build_reqs = self._get_build_requires_wheel()
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\distributions\sdist.py", line 108, in _get_build_requires_wheel
+    return backend.get_requires_for_build_wheel()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_internal\utils\misc.py", line 694, in get_requires_for_build_wheel
+    return super().get_requires_for_build_wheel(config_settings=cs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\pyproject_hooks\_impl.py", line 196, in get_requires_for_build_wheel
+    return self._call_hook(
+           ~~~~~~~~~~~~~~~^
+        "get_requires_for_build_wheel", {"config_settings": config_settings}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\riyan\AppData\Roaming\Python\Python313\site-packages\pip\_vendor\pyproject_hooks\_impl.py", line 402, in _call_hook
+    raise BackendUnavailable(
+    ...<4 lines>...
+    )
+pip._vendor.pyproject_hooks._impl.BackendUnavailable: Cannot import 'setuptools.build_meta'
+
+[15:48:05] INFO: 
+--- Creating directories ---
+[15:48:05] INFO: Creating project directories...
+[15:48:05] SUCCESS: Created directory: data [OK]
+[15:48:05] SUCCESS: Created directory: logs [OK]
+[15:48:05] SUCCESS: Created directory: config [OK]
+[15:48:05] SUCCESS: Created directory: src\ui\static\css [OK]
+[15:48:05] SUCCESS: Created directory: src\ui\static\js [OK]
+[15:48:05] SUCCESS: Created directory: src\ui\static\images [OK]
+[15:48:05] SUCCESS: Created directory: data\curriculum [OK]
+[15:48:05] SUCCESS: Created directory: data\student_profiles [OK]
+[15:48:05] SUCCESS: Created directory: data\learning_sessions [OK]
+[15:48:05] SUCCESS: Created directory: logs\system [OK]
+[15:48:05] SUCCESS: Created directory: logs\safety [OK]
+[15:48:05] SUCCESS: Created directory: logs\parent_dashboard [OK]
+[15:48:05] INFO: 
+--- Creating configuration files ---
+[15:48:05] INFO: Creating configuration files...
+[15:48:05] SUCCESS: Created main configuration file [OK]
+[15:48:05] SUCCESS: Created .env.template file [OK]
+[15:48:05] INFO: 
+--- Initializing database ---
+[15:48:05] INFO: Initializing database...
+[15:48:05] SUCCESS: Database initialized successfully [OK]
+[15:48:05] INFO: 
+--- Creating sample data ---
+[15:48:05] INFO: Creating sample data...
+[15:48:05] SUCCESS: Sample data created successfully [OK]
+[15:48:05] INFO: 
+--- Creating startup scripts ---
+[15:48:05] INFO: Creating startup scripts...
+[15:48:05] SUCCESS: Startup scripts created [OK]
+[15:48:05] INFO: 
+--- Running system checks ---
+[15:48:05] INFO: Running system checks...
+[15:48:05] INFO: Checking Python version...
+[15:48:05] SUCCESS: Python 3.13.1 - Compatible [OK]
+[15:48:05] SUCCESS: Python version: PASS [OK]
+[15:48:05] SUCCESS: Project directories: PASS [OK]
+[15:48:05] SUCCESS: Configuration files: PASS [OK]
+[15:48:05] SUCCESS: Database file: PASS [OK]
+[15:48:05] SUCCESS: Curriculum data: PASS [OK]

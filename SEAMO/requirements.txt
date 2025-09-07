@@ -1,0 +1,63 @@
+# Core Framework
+Flask==2.3.3
+Flask-SocketIO==5.3.6
+
+# Database
+SQLAlchemy==2.0.21
+Flask-SQLAlchemy==3.0.5
+
+# Authentication & Security
+Flask-Login==0.6.3
+Werkzeug==2.3.7
+bcrypt==4.0.1
+
+# Real-time Communication
+python-socketio==5.8.0
+python-engineio==4.7.1
+
+# Data Processing
+numpy==1.24.3
+pandas==2.0.3
+scipy==1.11.2
+
+# Machine Learning (for adaptive engine)
+scikit-learn==1.3.0
+
+# Math & Scientific Computing
+sympy==1.12
+
+# Configuration & Environment
+python-dotenv==1.0.0
+
+# Utilities
+requests==2.31.0
+dateutils==0.6.12
+pytz==2023.3
+
+# Development & Testing
+pytest==7.4.2
+pytest-flask==1.2.0
+flake8==6.0.0
+black==23.7.0
+
+# Production Server (optional)
+gunicorn==21.2.0
+eventlet==0.33.3
+
+# Logging
+loguru==0.7.2
+
+# JSON handling
+orjson==3.9.5
+
+# Type hints
+typing-extensions==4.7.1
+
+# File handling
+Pillow==10.0.0
+
+# Async support
+aiofiles==23.2.1
+
+# Monitoring (optional)
+psutil==5.9.5

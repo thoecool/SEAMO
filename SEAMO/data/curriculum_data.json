@@ -1,0 +1,414 @@
+{
+  "curriculum_metadata": {
+    "version": "1.0",
+    "target_grade": "SEAMO Grade 1/2",
+    "age_range": "6-8 years",
+    "total_topics": 8,
+    "estimated_duration_weeks": 12,
+    "difficulty_levels": ["beginner", "intermediate", "advanced"],
+    "last_updated": "2024-01-15"
+  },
+  "learning_objectives": {
+    "primary": "Develop mathematical thinking and problem-solving skills for SEAMO competition",
+    "secondary": [
+      "Build number sense and counting abilities",
+      "Understand basic geometric shapes and patterns",
+      "Develop logical reasoning skills",
+      "Apply mathematical concepts to real-world problems",
+      "Build confidence in mathematical exploration"
+    ]
+  },
+  "topics": {
+    "counting_and_numbers": {
+      "id": "topic_001",
+      "title": "Counting and Numbers",
+      "description": "Fundamental counting skills and number recognition",
+      "prerequisites": [],
+      "estimated_duration_days": 10,
+      "difficulty_progression": ["beginner", "intermediate", "advanced"],
+      "subtopics": {
+        "basic_counting": {
+          "id": "subtopic_001_001",
+          "title": "Basic Counting 1-20",
+          "learning_objectives": [
+            "Count objects from 1 to 20",
+            "Recognize written numbers 1-20",
+            "Understand one-to-one correspondence"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_001_001_001",
+              "question": "Count the number of apples in the picture. There are 7 red apples and 5 green apples.",
+              "answer": 12,
+              "explanation": "We count all the apples together: 7 red apples + 5 green apples = 12 apples total.",
+              "hints": [
+                "Count the red apples first",
+                "Then count the green apples",
+                "Add them together"
+              ],
+              "visual_elements": ["apple_images", "counting_dots"]
+            },
+            {
+              "id": "prob_001_001_002",
+              "question": "What number comes after 15?",
+              "answer": 16,
+              "explanation": "When we count: 13, 14, 15, 16. The number after 15 is 16.",
+              "hints": [
+                "Think about counting in order",
+                "What number do we say after fifteen?"
+              ],
+              "visual_elements": ["number_line"]
+            }
+          ]
+        },
+        "number_comparison": {
+          "id": "subtopic_001_002",
+          "title": "Comparing Numbers",
+          "learning_objectives": [
+            "Compare two numbers using greater than, less than, equal to",
+            "Order numbers from smallest to largest",
+            "Understand the concept of 'more' and 'fewer'"
+          ],
+          "difficulty": "intermediate",
+          "sample_problems": [
+            {
+              "id": "prob_001_002_001",
+              "question": "Which is bigger: 8 or 5?",
+              "answer": 8,
+              "explanation": "8 is bigger than 5. When we count, we reach 8 after we pass 5, so 8 is the larger number.",
+              "hints": [
+                "Think about which number comes later when counting",
+                "You can use your fingers to help count"
+              ],
+              "visual_elements": ["number_comparison_visual", "counting_blocks"]
+            }
+          ]
+        }
+      }
+    },
+    "basic_addition": {
+      "id": "topic_002",
+      "title": "Basic Addition",
+      "description": "Introduction to addition concepts and simple calculations",
+      "prerequisites": ["counting_and_numbers"],
+      "estimated_duration_days": 12,
+      "difficulty_progression": ["beginner", "intermediate", "advanced"],
+      "subtopics": {
+        "addition_within_10": {
+          "id": "subtopic_002_001",
+          "title": "Addition Within 10",
+          "learning_objectives": [
+            "Add two single-digit numbers with sum ≤ 10",
+            "Understand addition as 'putting together'",
+            "Use concrete objects to solve addition problems"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_002_001_001",
+              "question": "Sarah has 3 stickers. Her friend gives her 4 more stickers. How many stickers does Sarah have now?",
+              "answer": 7,
+              "explanation": "Sarah starts with 3 stickers. When her friend gives her 4 more, we add them together: 3 + 4 = 7 stickers.",
+              "hints": [
+                "Start with 3 stickers",
+                "Add 4 more stickers",
+                "Count them all together"
+              ],
+              "visual_elements": ["sticker_images", "addition_animation"]
+            }
+          ]
+        },
+        "addition_within_20": {
+          "id": "subtopic_002_002",
+          "title": "Addition Within 20",
+          "learning_objectives": [
+            "Add numbers with sums up to 20",
+            "Use counting strategies for larger additions",
+            "Recognize addition patterns"
+          ],
+          "difficulty": "intermediate",
+          "sample_problems": [
+            {
+              "id": "prob_002_002_001",
+              "question": "There are 8 birds in a tree. 6 more birds come to join them. How many birds are in the tree now?",
+              "answer": 14,
+              "explanation": "We start with 8 birds and add 6 more: 8 + 6 = 14 birds total.",
+              "hints": [
+                "Start counting from 8",
+                "Count up 6 more: 9, 10, 11, 12, 13, 14",
+                "Or use your fingers to help"
+              ],
+              "visual_elements": ["bird_images", "tree_visual", "counting_strategy"]
+            }
+          ]
+        }
+      }
+    },
+    "basic_subtraction": {
+      "id": "topic_003",
+      "title": "Basic Subtraction",
+      "description": "Introduction to subtraction concepts and simple calculations",
+      "prerequisites": ["counting_and_numbers", "basic_addition"],
+      "estimated_duration_days": 12,
+      "difficulty_progression": ["beginner", "intermediate", "advanced"],
+      "subtopics": {
+        "subtraction_within_10": {
+          "id": "subtopic_003_001",
+          "title": "Subtraction Within 10",
+          "learning_objectives": [
+            "Subtract single-digit numbers from numbers ≤ 10",
+            "Understand subtraction as 'taking away'",
+            "Use concrete objects to solve subtraction problems"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_003_001_001",
+              "question": "Tom has 9 cookies. He eats 3 cookies. How many cookies does Tom have left?",
+              "answer": 6,
+              "explanation": "Tom starts with 9 cookies. When he eats 3, we take them away: 9 - 3 = 6 cookies left.",
+              "hints": [
+                "Start with 9 cookies",
+                "Take away 3 cookies",
+                "Count how many are left"
+              ],
+              "visual_elements": ["cookie_images", "subtraction_animation"]
+            }
+          ]
+        }
+      }
+    },
+    "shapes_and_patterns": {
+      "id": "topic_004",
+      "title": "Shapes and Patterns",
+      "description": "Recognition of basic shapes and simple pattern identification",
+      "prerequisites": ["counting_and_numbers"],
+      "estimated_duration_days": 10,
+      "difficulty_progression": ["beginner", "intermediate", "advanced"],
+      "subtopics": {
+        "basic_shapes": {
+          "id": "subtopic_004_001",
+          "title": "Basic 2D Shapes",
+          "learning_objectives": [
+            "Identify circles, squares, triangles, and rectangles",
+            "Count sides and corners of shapes",
+            "Find shapes in everyday objects"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_004_001_001",
+              "question": "How many sides does a triangle have?",
+              "answer": 3,
+              "explanation": "A triangle has 3 sides. We can count them: 1, 2, 3 sides.",
+              "hints": [
+                "Look at the triangle shape",
+                "Count each straight line that makes the triangle"
+              ],
+              "visual_elements": ["triangle_image", "side_highlighting"]
+            }
+          ]
+        },
+        "simple_patterns": {
+          "id": "subtopic_004_002",
+          "title": "Simple Patterns",
+          "learning_objectives": [
+            "Identify repeating patterns with 2-3 elements",
+            "Continue a given pattern",
+            "Create simple patterns"
+          ],
+          "difficulty": "intermediate",
+          "sample_problems": [
+            {
+              "id": "prob_004_002_001",
+              "question": "What comes next in this pattern: red, blue, red, blue, red, ?",
+              "answer": "blue",
+              "explanation": "This pattern repeats 'red, blue' over and over. After red comes blue.",
+              "hints": [
+                "Look for what repeats",
+                "The pattern is red, blue, red, blue...",
+                "What should come after red?"
+              ],
+              "visual_elements": ["colored_circles", "pattern_animation"]
+            }
+          ]
+        }
+      }
+    },
+    "measurement_comparison": {
+      "id": "topic_005",
+      "title": "Measurement and Comparison",
+      "description": "Basic concepts of size, length, and quantity comparison",
+      "prerequisites": ["counting_and_numbers"],
+      "estimated_duration_days": 8,
+      "difficulty_progression": ["beginner", "intermediate"],
+      "subtopics": {
+        "size_comparison": {
+          "id": "subtopic_005_001",
+          "title": "Comparing Sizes",
+          "learning_objectives": [
+            "Compare objects by size (big, small, bigger, smaller)",
+            "Order objects from smallest to largest",
+            "Use comparative language correctly"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_005_001_001",
+              "question": "Which animal is bigger: an elephant or a mouse?",
+              "answer": "elephant",
+              "explanation": "An elephant is much bigger than a mouse. Elephants are very large animals, while mice are very small.",
+              "hints": [
+                "Think about the real size of these animals",
+                "Which one would be taller and heavier?"
+              ],
+              "visual_elements": ["elephant_image", "mouse_image", "size_comparison"]
+            }
+          ]
+        }
+      }
+    },
+    "time_and_sequence": {
+      "id": "topic_006",
+      "title": "Time and Sequence",
+      "description": "Basic concepts of time, order, and sequencing",
+      "prerequisites": ["counting_and_numbers"],
+      "estimated_duration_days": 8,
+      "difficulty_progression": ["beginner", "intermediate"],
+      "subtopics": {
+        "daily_sequence": {
+          "id": "subtopic_006_001",
+          "title": "Daily Activities Sequence",
+          "learning_objectives": [
+            "Order daily activities in correct sequence",
+            "Understand concepts of before, after, first, last",
+            "Recognize patterns in daily routines"
+          ],
+          "difficulty": "beginner",
+          "sample_problems": [
+            {
+              "id": "prob_006_001_001",
+              "question": "What do you do first: brush your teeth or eat breakfast?",
+              "answer": "eat breakfast",
+              "explanation": "Usually we eat breakfast first, then brush our teeth after eating.",
+              "hints": [
+                "Think about your morning routine",
+                "What makes more sense to do first?"
+              ],
+              "visual_elements": ["morning_routine_images", "sequence_arrows"]
+            }
+          ]
+        }
+      }
+    },
+    "logical_reasoning": {
+      "id": "topic_007",
+      "title": "Logical Reasoning",
+      "description": "Simple logic puzzles and reasoning problems",
+      "prerequisites": ["counting_and_numbers", "shapes_and_patterns"],
+      "estimated_duration_days": 10,
+      "difficulty_progression": ["beginner", "intermediate", "advanced"],
+      "subtopics": {
+        "simple_logic": {
+          "id": "subtopic_007_001",
+          "title": "Simple Logic Puzzles",
+          "learning_objectives": [
+            "Solve simple 'if-then' problems",
+            "Use elimination to find answers",
+            "Apply logical thinking to everyday situations"
+          ],
+          "difficulty": "intermediate",
+          "sample_problems": [
+            {
+              "id": "prob_007_001_001",
+              "question": "Anna, Ben, and Cara are standing in a line. Anna is not first. Ben is not last. Who is in the middle?",
+              "answer": "Anna",
+              "explanation": "If Anna is not first and Ben is not last, then Cara must be first, Anna in the middle, and Ben last.",
+              "hints": [
+                "There are 3 people: Anna, Ben, Cara",
+                "Anna is not first, so she's middle or last",
+                "Ben is not last, so he's first or middle",
+                "Use elimination to figure it out"
+              ],
+              "visual_elements": ["people_lineup", "elimination_process"]
+            }
+          ]
+        }
+      }
+    },
+    "problem_solving": {
+      "id": "topic_008",
+      "title": "Problem Solving Strategies",
+      "description": "General problem-solving approaches and mathematical thinking",
+      "prerequisites": ["basic_addition", "basic_subtraction", "logical_reasoning"],
+      "estimated_duration_days": 12,
+      "difficulty_progression": ["intermediate", "advanced"],
+      "subtopics": {
+        "word_problems": {
+          "id": "subtopic_008_001",
+          "title": "Multi-Step Word Problems",
+          "learning_objectives": [
+            "Break down complex problems into steps",
+            "Identify relevant information in word problems",
+            "Apply multiple mathematical operations"
+          ],
+          "difficulty": "advanced",
+          "sample_problems": [
+            {
+              "id": "prob_008_001_001",
+              "question": "Lisa has 12 marbles. She gives 3 marbles to her brother and 2 marbles to her sister. Then she finds 5 more marbles. How many marbles does Lisa have now?",
+              "answer": 12,
+              "explanation": "Lisa starts with 12 marbles. She gives away 3 + 2 = 5 marbles, leaving her with 12 - 5 = 7 marbles. Then she finds 5 more, so 7 + 5 = 12 marbles.",
+              "hints": [
+                "Start with 12 marbles",
+                "How many marbles did she give away in total?",
+                "Subtract those from 12",
+                "Then add the 5 marbles she found"
+              ],
+              "visual_elements": ["marble_images", "step_by_step_visual"]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "assessment_rubrics": {
+    "understanding_levels": {
+      "mastered": {
+        "description": "Can solve problems independently and explain reasoning",
+        "criteria": ["90%+ accuracy", "Clear explanations", "Applies to new situations"]
+      },
+      "developing": {
+        "description": "Can solve with minimal guidance",
+        "criteria": ["70-89% accuracy", "Some explanation ability", "Needs occasional hints"]
+      },
+      "beginning": {
+        "description": "Requires significant support",
+        "criteria": ["50-69% accuracy", "Limited explanation", "Needs frequent guidance"]
+      },
+      "not_yet": {
+        "description": "Concept not yet understood",
+        "criteria": ["<50% accuracy", "Cannot explain", "Requires reteaching"]
+      }
+    }
+  },
+  "teaching_strategies": {
+    "visual_learning": {
+      "description": "Use images, diagrams, and visual representations",
+      "techniques": ["Counting objects", "Shape identification", "Pattern visualization"]
+    },
+    "hands_on_learning": {
+      "description": "Interactive and manipulative activities",
+      "techniques": ["Virtual manipulatives", "Drag-and-drop activities", "Interactive games"]
+    },
+    "storytelling": {
+      "description": "Embed math concepts in engaging stories",
+      "techniques": ["Character-based problems", "Adventure scenarios", "Real-world contexts"]
+    },
+    "gamification": {
+      "description": "Game elements to increase engagement",
+      "techniques": ["Points and rewards", "Progress tracking", "Achievement badges"]
+    }
+  }
+}

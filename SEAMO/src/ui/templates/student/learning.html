@@ -1,0 +1,916 @@
+{% extends "student/base.html" %}
+
+{% block title %}Learning Session - SEAMO{% endblock %}
+
+{% block extra_css %}
+<style>
+    .learning-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .session-header {
+        background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+        color: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .session-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .session-topic {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .session-progress {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .progress-indicator {
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        padding: 0.5rem 1rem;
+        font-weight: 600;
+    }
+    
+    .main-learning-area {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .problem-section {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        min-height: 500px;
+    }
+    
+    .problem-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .problem-number {
+        background: linear-gradient(45deg, var(--primary-color), var(--danger-color));
+        color: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 1rem;
+    }
+    
+    .problem-text {
+        font-size: 1.3rem;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .problem-visual {
+        text-align: center;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+        border: 2px dashed #dee2e6;
+    }
+    
+    .answer-section {
+        margin-top: 2rem;
+    }
+    
+    .answer-input {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.2rem;
+        border: 3px solid #e9ecef;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+        margin-bottom: 1rem;
+    }
+    
+    .answer-input:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 0.2rem rgba(69, 183, 209, 0.25);
+        outline: none;
+    }
+    
+    .answer-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .submit-btn {
+        background: linear-gradient(45deg, var(--success-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .submit-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .hint-btn {
+        background: linear-gradient(45deg, var(--warning-color), var(--orange-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .hint-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .tutor-chat {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        height: 400px;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .chat-header {
+        text-align: center;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #f8f9fa;
+    }
+    
+    .tutor-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, var(--purple-color), var(--accent-color));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.5rem;
+        font-size: 1.5rem;
+        color: white;
+    }
+    
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        margin-bottom: 1rem;
+        padding-right: 0.5rem;
+    }
+    
+    .message {
+        margin-bottom: 1rem;
+        animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .message.tutor {
+        text-align: left;
+    }
+    
+    .message.student {
+        text-align: right;
+    }
+    
+    .message-bubble {
+        display: inline-block;
+        padding: 0.75rem 1rem;
+        border-radius: 15px;
+        max-width: 80%;
+        word-wrap: break-word;
+    }
+    
+    .message.tutor .message-bubble {
+        background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        color: white;
+        border-bottom-left-radius: 5px;
+    }
+    
+    .message.student .message-bubble {
+        background: #f8f9fa;
+        color: #333;
+        border-bottom-right-radius: 5px;
+    }
+    
+    .chat-input {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .chat-input input {
+        flex: 1;
+        padding: 0.75rem;
+        border: 2px solid #e9ecef;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .chat-input button {
+        background: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .chat-input button:hover {
+        background: var(--secondary-color);
+        transform: scale(1.1);
+    }
+    
+    .progress-sidebar {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+    }
+    
+    .session-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+        margin-top: 0.25rem;
+    }
+    
+    .feedback-section {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s ease;
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    
+    .feedback-section.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    
+    .feedback-section.correct {
+        background: linear-gradient(45deg, rgba(150, 206, 180, 0.2), rgba(78, 205, 196, 0.2));
+        border: 2px solid var(--success-color);
+    }
+    
+    .feedback-section.incorrect {
+        background: linear-gradient(45deg, rgba(253, 121, 168, 0.2), rgba(255, 107, 107, 0.2));
+        border: 2px solid var(--danger-color);
+    }
+    
+    .feedback-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    .feedback-message {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+    }
+    
+    .feedback-explanation {
+        color: #666;
+        margin-bottom: 1.5rem;
+    }
+    
+    .next-btn {
+        background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .next-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255,255,255,0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .loading-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .loading-content {
+        text-align: center;
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: var(--card-shadow);
+    }
+    
+    .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--accent-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+        .main-learning-area {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .sidebar {
+            order: -1;
+        }
+        
+        .tutor-chat {
+            height: 250px;
+        }
+        
+        .answer-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .session-info {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="learning-container">
+    <!-- Session Header -->
+    <div class="session-header">
+        <div class="session-info">
+            <div>
+                <div class="session-topic" id="sessionTopic">Getting Ready...</div>
+                <div>Let's solve some amazing problems together!</div>
+            </div>
+            <div class="session-progress">
+                <div class="progress-indicator">
+                    <i class="fas fa-clock"></i> <span id="sessionTime">00:00</span>
+                </div>
+                <div class="progress-indicator">
+                    <i class="fas fa-check-circle"></i> <span id="problemsCompleted">0</span> solved
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-learning-area">
+        <!-- Problem Section -->
+        <div class="problem-section">
+            <div class="problem-header">
+                <div class="problem-number" id="problemNumber">1</div>
+                <h3>Let's solve this together! 🧠</h3>
+            </div>
+            
+            <div class="problem-text" id="problemText">
+                Click "Start Learning" to begin your math adventure!
+            </div>
+            
+            <div class="problem-visual" id="problemVisual" style="display: none;">
+                <!-- Visual aids will be inserted here -->
+            </div>
+            
+            <div class="answer-section" id="answerSection" style="display: none;">
+                <input type="text" class="answer-input" id="answerInput" 
+                       placeholder="Type your answer here..." autocomplete="off">
+                <div class="answer-options" id="answerOptions" style="display: none;">
+                    <!-- Multiple choice options will be inserted here -->
+                </div>
+                <div class="answer-buttons">
+                    <button class="submit-btn" id="submitBtn">
+                        <i class="fas fa-check"></i> Submit Answer
+                    </button>
+                    <button class="hint-btn" id="hintBtn">
+                        <i class="fas fa-lightbulb"></i> Need a Hint?
+                    </button>
+                </div>
+            </div>
+            
+            <div class="feedback-section" id="feedbackSection">
+                <!-- Feedback will be shown here -->
+                <div class="feedback-message" id="feedbackMessage" style="display: none;"></div>
+                <div class="feedback-correct" id="feedbackCorrect" style="display: none;">
+                    <i class="fas fa-check-circle"></i> Excellent work!
+                </div>
+                <div class="feedback-incorrect" id="feedbackIncorrect" style="display: none;">
+                    <i class="fas fa-times-circle"></i> Not quite right, try again!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- AI Tutor Chat -->
+            <div class="tutor-chat">
+                <div class="chat-header">
+                    <div class="tutor-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div><strong>SEAMO Tutor</strong></div>
+                    <div><small>Your AI Math Friend</small></div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message tutor">
+                        <div class="message-bubble">
+                            Hi there! I'm your AI tutor. I'm here to help you learn math in a fun way! 😊
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask me anything..." 
+                           maxlength="200">
+                    <button id="sendChatBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Progress Sidebar -->
+            <div class="progress-sidebar">
+                <h5><i class="fas fa-chart-line"></i> Session Progress</h5>
+                <div class="progress-ring" id="sessionProgress">
+                    <!-- Progress ring will be inserted here -->
+                </div>
+                <div class="session-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="correctAnswers">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="hintsUsed">0</div>
+                        <div class="stat-label">Hints</div>
+                    </div>
+                </div>
+                <button class="btn-fun btn-primary-fun mt-3" onclick="requestEncouragement()">
+                    <i class="fas fa-heart"></i> Encourage Me!
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Start Learning Button -->
+    <div class="text-center" id="startSection">
+        <button class="btn-fun btn-primary-fun" id="startLearningBtn" style="font-size: 1.2rem; padding: 1rem 3rem;">
+            <i class="fas fa-rocket"></i> Start Learning Adventure!
+        </button>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <div>Preparing your next problem...</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentSession = null;
+    let sessionStartTime = null;
+    let sessionTimer = null;
+    let problemCount = 0;
+    let correctCount = 0;
+    let hintsUsed = 0;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeLearningSession();
+    });
+    
+    function initializeLearningSession() {
+        const startBtn = document.getElementById('startLearningBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const hintBtn = document.getElementById('hintBtn');
+        const answerInput = document.getElementById('answerInput');
+        const chatInput = document.getElementById('chatInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+        
+        // Start learning session
+        startBtn.addEventListener('click', startLearningSession);
+        
+        // Submit answer
+        submitBtn.addEventListener('click', submitAnswer);
+        
+        // Get hint
+        hintBtn.addEventListener('click', getHint);
+        
+        // Enter key for answer input
+        answerInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitAnswer();
+            }
+        });
+        
+        // Chat functionality
+        sendChatBtn.addEventListener('click', sendChatMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        });
+        
+        // Get topic from URL if provided
+        const urlParams = new URLSearchParams(window.location.search);
+        const topic = urlParams.get('topic');
+        if (topic) {
+            document.getElementById('sessionTopic').textContent = topic.charAt(0).toUpperCase() + topic.slice(1);
+        }
+    }
+    
+    function startLearningSession() {
+        const topic = new URLSearchParams(window.location.search).get('topic') || 'general_math';
+        
+        showLoading(true);
+        
+        fetch('/api/start_session', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ topic: topic })
+        })
+        .then(response => response.json())
+        .then(data => {
+            showLoading(false);
+            
+            if (data.success) {
+                currentSession = data.session_id;
+                sessionStartTime = new Date();
+                startSessionTimer();
+                
+                // Hide start section and show problem
+                document.getElementById('startSection').style.display = 'none';
+                document.getElementById('answerSection').style.display = 'block';
+                
+                displayProblem(data.problem);
+                addChatMessage('tutor', 'Great! Let\'s start with your first problem. Take your time and think it through! 🤔');
+                
+                showNotification('Learning session started! 🚀', 'success');
+            } else {
+                showNotification(data.message || 'Failed to start session', 'error');
+            }
+        })
+        .catch(error => {
+            showLoading(false);
+            console.error('Error starting session:', error);
+            showNotification('Something went wrong. Please try again!', 'error');
+        });
+    }
+    
+    function displayProblem(problem) {
+        problemCount++;
+        
+        document.getElementById('problemNumber').textContent = problemCount;
+        document.getElementById('problemText').textContent = problem.question || problem.text || 'Solve this problem!';
+        
+        // Clear previous answer and feedback
+        document.getElementById('answerInput').value = '';
+        document.getElementById('feedbackSection').className = 'feedback-section';
+        document.getElementById('feedbackSection').innerHTML = '';
+        
+        // Show visual aids if available
+        if (problem.visual) {
+            const visualSection = document.getElementById('problemVisual');
+            visualSection.innerHTML = problem.visual;
+            visualSection.style.display = 'block';
+        } else {
+            document.getElementById('problemVisual').style.display = 'none';
+        }
+        
+        // Focus on answer input
+        document.getElementById('answerInput').focus();
+        
+        // Update progress
+        updateSessionProgress();
+    }
+    
+    function submitAnswer() {
+        const answer = document.getElementById('answerInput').value.trim();
+        
+        if (!answer) {
+            showNotification('Please enter an answer!', 'error');
+            return;
+        }
+        
+        if (!currentSession) {
+            showNotification('No active session. Please start learning first!', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        
+        fetch('/api/submit_answer', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                session_id: currentSession,
+                answer: answer
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            showLoading(false);
+            
+            if (data.success) {
+                displayFeedback(data.response);
+                
+                if (data.response.correct) {
+                    correctCount++;
+                    document.getElementById('correctAnswers').textContent = correctCount;
+                }
+                
+                updateSessionProgress();
+            } else {
+                showNotification(data.message || 'Failed to submit answer', 'error');
+            }
+        })
+        .catch(error => {
+            showLoading(false);
+            console.error('Error submitting answer:', error);
+            showNotification('Something went wrong. Please try again!', 'error');
+        });
+    }
+    
+    function getHint() {
+        if (!currentSession) {
+            showNotification('No active session. Please start learning first!', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        
+        fetch('/api/get_hint', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                session_id: currentSession
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            showLoading(false);
+            
+            if (data.success) {
+                addChatMessage('tutor', `💡 Hint: ${data.hint}`);
+                hintsUsed++;
+                document.getElementById('hintsUsed').textContent = hintsUsed;
+            } else {
+                showNotification(data.message || 'Failed to get hint', 'error');
+            }
+        })
+        .catch(error => {
+            showLoading(false);
+            console.error('Error getting hint:', error);
+            showNotification('Something went wrong. Please try again!', 'error');
+        });
+    }
+    
+    function displayFeedback(response) {
+        const feedbackSection = document.getElementById('feedbackSection');
+        const isCorrect = response.correct;
+        
+        feedbackSection.className = `feedback-section ${isCorrect ? 'correct' : 'incorrect'} show`;
+        
+        const icon = isCorrect ? '🎉' : '🤔';
+        const message = isCorrect ? 'Excellent work!' : 'Not quite right, but great try!';
+        
+        feedbackSection.innerHTML = `
+            <div class="feedback-icon">${icon}</div>
+            <div class="feedback-message">${message}</div>
+            <div class="feedback-explanation">${response.explanation || ''}</div>
+            ${isCorrect ? 
+                '<button class="next-btn" onclick="getNextProblem()"><i class="fas fa-arrow-right"></i> Next Problem</button>' : 
+                '<button class="next-btn" onclick="tryAgain()"><i class="fas fa-redo"></i> Try Again</button>'
+            }
+        `;
+        
+        // Add to chat
+        const chatMessage = isCorrect ? 
+            `🎉 Fantastic! You got it right! ${response.explanation || ''}` :
+            `🤔 That's not quite right. ${response.explanation || 'Think about it a bit more!'}`;
+        
+        addChatMessage('tutor', chatMessage);
+    }
+    
+    function tryAgain() {
+        document.getElementById('feedbackSection').className = 'feedback-section';
+        document.getElementById('answerInput').focus();
+        document.getElementById('answerInput').select();
+    }
+    
+    function getNextProblem() {
+        if (!currentSession) {
+            showNotification('No active session!', 'error');
+            return;
+        }
+        
+        showLoading(true);
+        
+        // Simulate getting next problem (would call multi-agent system)
+        setTimeout(() => {
+            showLoading(false);
+            
+            // For demo, generate a simple problem
+            const problems = [
+                { question: "What is 15 + 23?", answer: "38" },
+                { question: "What is 45 - 17?", answer: "28" },
+                { question: "What is 8 × 6?", answer: "48" },
+                { question: "What is 72 ÷ 9?", answer: "8" }
+            ];
+            
+            const randomProblem = problems[Math.floor(Math.random() * problems.length)];
+            displayProblem(randomProblem);
+            
+            addChatMessage('tutor', 'Here\'s your next challenge! You\'re doing great! 🌟');
+        }, 1000);
+    }
+    
+    function sendChatMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        addChatMessage('student', message);
+        input.value = '';
+        
+        // Send to AI tutor
+        if (currentSession && socket) {
+            socket.emit('chat_message', {
+                session_id: currentSession,
+                message: message
+            });
+        }
+    }
+    
+    function addChatMessage(sender, message) {
+        const messagesContainer = document.getElementById('chatMessages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}`;
+        
+        messageDiv.innerHTML = `
+            <div class="message-bubble">
+                ${message}
+            </div>
+        `;
+        
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    function startSessionTimer() {
+        sessionTimer = setInterval(() => {
+            if (sessionStartTime) {
+                const elapsed = Math.floor((new Date() - sessionStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('sessionTime').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+    }
+    
+    function updateSessionProgress() {
+        document.getElementById('problemsCompleted').textContent = correctCount;
+        
+        // Update progress ring
+        const progressContainer = document.getElementById('sessionProgress');
+        const percentage = problemCount > 0 ? (correctCount / problemCount) * 100 : 0;
+        progressContainer.innerHTML = createProgressRing(percentage, 'var(--success-color)');
+    }
+    
+    function showLoading(show) {
+        const overlay = document.getElementById('loadingOverlay');
+        if (show) {
+            overlay.classList.add('show');
+        } else {
+            overlay.classList.remove('show');
+        }
+    }
+    
+    // Handle chat responses from WebSocket
+    window.handleChatResponse = function(data) {
+        addChatMessage('tutor', data.message);
+    };
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        if (sessionTimer) {
+            clearInterval(sessionTimer);
+        }
+    });
+</script>
+{% endblock %}

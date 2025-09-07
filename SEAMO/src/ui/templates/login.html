@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Login - SEAMO Parent Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h2 class="card-title">Parent Login</h2>
+                    <p class="text-muted">Access your child's learning dashboard</p>
+                </div>
+                
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        {{ error }}
+                    </div>
+                {% endif %}
+                
+                <form method="POST" id="loginForm">
+                    <div class="mb-3">
+                        <label for="parent_id" class="form-label">
+                            <i class="fas fa-user me-2"></i>
+                            Parent ID
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="parent_id" 
+                               name="parent_id" 
+                               required 
+                               placeholder="Enter your parent ID"
+                               value="{{ request.form.parent_id if request.form.parent_id }}">
+                        <div class="form-text">This was provided during registration</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-2"></i>
+                            Password
+                        </label>
+                        <div class="input-group">
+                            <input type="password" 
+                                   class="form-control" 
+                                   id="password" 
+                                   name="password" 
+                                   required 
+                                   placeholder="Enter your password">
+                            <button class="btn btn-outline-secondary" 
+                                    type="button" 
+                                    id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" 
+                               class="form-check-input" 
+                               id="remember_me" 
+                               name="remember_me">
+                        <label class="form-check-label" for="remember_me">
+                            Remember me for 30 days
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 mb-3" id="loginBtn">
+                        <span class="btn-text">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            Sign In
+                        </span>
+                        <span class="btn-loading d-none">
+                            <span class="loading-spinner me-2"></span>
+                            Signing in...
+                        </span>
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <hr class="my-4">
+                    <p class="text-muted mb-2">Need help accessing your account?</p>
+                    <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#helpModal">
+                        <i class="fas fa-question-circle me-1"></i>
+                        Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo credentials info -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6 class="card-title">
+                    <i class="fas fa-info-circle text-info me-2"></i>
+                    Demo Access
+                </h6>
+                <p class="card-text small text-muted mb-2">
+                    For demonstration purposes, you can use:
+                </p>
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Parent ID:</strong> demo_parent
+                    </div>
+                    <div class="col-6">
+                        <strong>Password:</strong> demo123
+                    </div>
+                </div>
+                <button class="btn btn-outline-info btn-sm mt-2" onclick="fillDemoCredentials()">
+                    <i class="fas fa-magic me-1"></i>
+                    Use Demo Credentials
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal fade" id="helpModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-life-ring me-2"></i>
+                    Need Help?
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <h6><i class="fas fa-key me-2"></i>Forgot your credentials?</h6>
+                    <p class="text-muted">Contact your child's school or the SEAMO support team to recover your parent ID and reset your password.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-user-plus me-2"></i>New parent?</h6>
+                    <p class="text-muted">Parent accounts are created when your child is enrolled in the SEAMO program. You should have received your credentials via email.</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-bug me-2"></i>Technical issues?</h6>
+                    <p class="text-muted">If you're experiencing login problems, try clearing your browser cache or contact technical support.</p>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="fas fa-envelope me-2"></i>
+                    <strong>Support Contact:</strong><br>
+                    Email: support@seamo.edu<br>
+                    Phone: 1-800-SEAMO-HELP
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const icon = this.querySelector('i');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    });
+    
+    // Handle form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const btn = document.getElementById('loginBtn');
+        const btnText = btn.querySelector('.btn-text');
+        const btnLoading = btn.querySelector('.btn-loading');
+        
+        // Show loading state
+        btnText.classList.add('d-none');
+        btnLoading.classList.remove('d-none');
+        btn.disabled = true;
+        
+        // Re-enable button after 5 seconds (in case of error)
+        setTimeout(() => {
+            btnText.classList.remove('d-none');
+            btnLoading.classList.add('d-none');
+            btn.disabled = false;
+        }, 5000);
+    });
+    
+    // Fill demo credentials
+    function fillDemoCredentials() {
+        document.getElementById('parent_id').value = 'demo_parent';
+        document.getElementById('password').value = 'demo123';
+        
+        // Add visual feedback
+        const demoCard = document.querySelector('.card:last-child');
+        demoCard.style.borderColor = 'var(--success-color)';
+        demoCard.style.borderWidth = '2px';
+        
+        setTimeout(() => {
+            demoCard.style.borderColor = '';
+            demoCard.style.borderWidth = '';
+        }, 2000);
+    }
+    
+    // Auto-focus on parent_id field
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('parent_id').focus();
+    });
+    
+    // Handle Enter key in parent_id field
+    document.getElementById('parent_id').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('password').focus();
+        }
+    });
+</script>
+{% endblock %}
