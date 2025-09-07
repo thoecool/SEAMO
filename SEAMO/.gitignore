@@ -1,0 +1,927 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these files are written by a python script from a template
+#  before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+#Pipfile.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+#poetry.lock
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#pdm.lock
+#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
+#   in version control.
+#   https://pdm.fming.dev/#use-with-ide
+.pdm.toml
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#  be added to the global gitignore or merged into this project gitignore.  For a PyCharm
+#  project, it is recommended to ignore the entire .idea directory.
+.idea/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# AI/ML model files
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pb
+*.onnx
+*.tflite
+*.pt
+*.pth
+*.bin
+
+# Large data files
+*.csv
+*.json
+*.xml
+*.parquet
+
+# Configuration files with secrets
+config.ini
+secrets.json
+.secrets
+
+# Node.js (if using any JS tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Project specific
+# Keep important data but ignore temporary/cache files
+data/student_memory.db
+data/seamo.db
+test_results.json
+
+# Keep templates but ignore compiled assets
+static/compiled/
+static/dist/
+
+# Ignore IDE and editor files
+*.sublime-project
+*.sublime-workspace
+
+# Ignore OS generated files
+.directory
+.fuse_hidden*
+.nfs*
+
+# Ignore backup files
+*.bak
+*.backup
+*.old
+
+# Ignore compressed files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Ignore documentation build
+docs/build/
+docs/_build/
+
+# Ignore test coverage
+.coverage
+htmlcov/
+
+# Ignore profiling data
+*.prof
+*.lprof
+
+# Ignore memory dumps
+*.dmp
+*.mdmp
+
+# Ignore local configuration
+local_config.py
+local_settings.py
+
+# Ignore runtime files
+*.pid
+*.sock
+
+# Ignore cache directories
+cache/
+.cache/
+__pycache__/
+.pytest_cache/
+
+# Ignore build artifacts
+build/
+dist/
+*.egg-info/
+
+# Ignore virtual environments
+venv*/
+env*/
+.venv*/
+.env*/
+
+# Ignore Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Ignore mypy cache
+.mypy_cache/
+
+# Ignore pytest cache
+.pytest_cache/
+
+# Ignore tox
+.tox/
+
+# Ignore coverage reports
+.coverage*
+coverage.xml
+*.cover
+
+# Ignore profiling
+.prof
+
+# Ignore local development files
+.local
+*.local
+
+# Ignore editor swap files
+*.swp
+*.swo
+*~
+
+# Ignore OS thumbnails
+Thumbs.db
+.DS_Store
+
+# Ignore temporary directories
+tmp/
+temp/
+
+# Ignore lock files
+*.lock
+
+# Ignore patch files
+*.patch
+*.diff
+
+# Ignore debug files
+*.debug
+
+# Ignore core dumps
+core
+core.*
+
+# Ignore performance data
+*.perf
+
+# Ignore memory leaks
+*.leak
+
+# Ignore crash dumps
+*.crash
+
+# Ignore system files
+.system
+
+# Ignore user files
+.user
+
+# Ignore session files
+.session
+
+# Ignore history files
+.history
+
+# Ignore recent files
+.recent
+
+# Ignore bookmarks
+.bookmarks
+
+# Ignore preferences
+.preferences
+
+# Ignore settings
+.settings
+
+# Ignore workspace
+.workspace
+
+# Ignore project files
+.project
+
+# Ignore classpath
+.classpath
+
+# Ignore factorypath
+.factorypath
+
+# Ignore apt_generated
+.apt_generated
+
+# Ignore annotation processing
+.apt_generated_tests
+
+# Ignore spring boot
+.springBeans
+
+# Ignore gradle
+.gradle
+
+# Ignore maven
+target/
+
+# Ignore sbt
+project/target/
+project/project/
+
+# Ignore scala
+*.class
+
+# Ignore java
+*.jar
+*.war
+*.ear
+
+# Ignore c/c++
+*.o
+*.a
+*.so
+*.dll
+*.exe
+
+# Ignore rust
+target/
+Cargo.lock
+
+# Ignore go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# Ignore docker
+.dockerignore
+Dockerfile*
+docker-compose*
+
+# Ignore kubernetes
+*.yaml
+*.yml
+
+# Ignore terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Ignore ansible
+*.retry
+
+# Ignore vagrant
+.vagrant/
+
+# Ignore packer
+*.box
+
+# Ignore chef
+.chef/
+
+# Ignore puppet
+*.pp
+
+# Ignore salt
+*.sls
+
+# Ignore fabric
+fabfile.py
+
+# Ignore capistrano
+Capfile
+
+# Ignore rake
+Rakefile
+
+# Ignore grunt
+Gruntfile.js
+
+# Ignore gulp
+gulpfile.js
+
+# Ignore webpack
+webpack.config.js
+
+# Ignore rollup
+rollup.config.js
+
+# Ignore parcel
+.parcel-cache/
+
+# Ignore vite
+vite.config.js
+
+# Ignore snowpack
+snowpack.config.js
+
+# Ignore esbuild
+esbuild.config.js
+
+# Ignore swc
+.swcrc
+
+# Ignore babel
+.babelrc
+babel.config.js
+
+# Ignore eslint
+.eslintrc*
+.eslintcache
+
+# Ignore prettier
+.prettierrc*
+.prettierignore
+
+# Ignore stylelint
+.stylelintrc*
+
+# Ignore postcss
+postcss.config.js
+
+# Ignore tailwind
+tailwind.config.js
+
+# Ignore sass
+*.sass-cache/
+
+# Ignore less
+*.less
+
+# Ignore stylus
+*.styl
+
+# Ignore coffeescript
+*.coffee
+
+# Ignore typescript
+*.tsbuildinfo
+
+# Ignore flow
+.flowconfig
+
+# Ignore reason
+*.bs.js
+
+# Ignore elm
+elm-stuff/
+
+# Ignore purescript
+.psc-package/
+.spago/
+
+# Ignore clojure
+.lein-*
+.nrepl-*
+
+# Ignore erlang
+.rebar3/
+_build/
+
+# Ignore elixir
+_build/
+deps/
+
+# Ignore phoenix
+priv/static/
+
+# Ignore ruby
+*.gem
+.bundle/
+vendor/bundle/
+
+# Ignore rails
+.byebug_history
+.pry_history
+
+# Ignore php
+vendor/
+composer.lock
+
+# Ignore laravel
+.env.local
+.env.*.local
+
+# Ignore symfony
+var/cache/
+var/logs/
+var/sessions/
+
+# Ignore drupal
+sites/*/files/
+sites/*/private/
+
+# Ignore wordpress
+wp-config.php
+wp-content/uploads/
+
+# Ignore joomla
+configuration.php
+
+# Ignore magento
+var/
+pub/media/
+pub/static/
+
+# Ignore prestashop
+config/settings.inc.php
+
+# Ignore opencart
+config.php
+admin/config.php
+
+# Ignore shopify
+.shopifyignore
+
+# Ignore woocommerce
+woocommerce/
+
+# Ignore bigcommerce
+bigcommerce/
+
+# Ignore squarespace
+squarespace/
+
+# Ignore wix
+wix/
+
+# Ignore weebly
+weebly/
+
+# Ignore godaddy
+godaddy/
+
+# Ignore bluehost
+bluehost/
+
+# Ignore hostgator
+hostgator/
+
+# Ignore siteground
+siteground/
+
+# Ignore dreamhost
+dreamhost/
+
+# Ignore namecheap
+namecheap/
+
+# Ignore cloudflare
+cloudflare/
+
+# Ignore aws
+.aws/
+
+# Ignore azure
+.azure/
+
+# Ignore gcp
+.gcp/
+
+# Ignore heroku
+.heroku/
+
+# Ignore netlify
+.netlify/
+
+# Ignore vercel
+.vercel/
+
+# Ignore firebase
+.firebase/
+
+# Ignore supabase
+.supabase/
+
+# Ignore planetscale
+.planetscale/
+
+# Ignore railway
+.railway/
+
+# Ignore render
+.render/
+
+# Ignore fly
+.fly/
+
+# Ignore digital ocean
+.digitalocean/
+
+# Ignore linode
+.linode/
+
+# Ignore vultr
+.vultr/
+
+# Ignore hetzner
+.hetzner/
+
+# Ignore ovh
+.ovh/
+
+# Ignore scaleway
+.scaleway/
+
+# Ignore upcloud
+.upcloud/
+
+# Ignore contabo
+.contabo/
+
+# Ignore ionos
+.ionos/
+
+# Ignore 1and1
+.1and1/
+
+# Ignore strato
+.strato/
+
+# Ignore all-inkl
+.all-inkl/
+
+# Ignore netcup
+.netcup/
+
+# Ignore mittwald
+.mittwald/
+
+# Ignore webgo
+.webgo/
+
+# Ignore domainfactory
+.domainfactory/
+
+# Ignore checkdomain
+.checkdomain/
+
+# Ignore world4you
+.world4you/
+
+# Ignore easyname
+.easyname/
+
+# Ignore domaintechnik
+.domaintechnik/
+
+# Ignore inwx
+.inwx/
+
+# Ignore united-domains
+.united-domains/
+
+# Ignore schlundtech
+.schlundtech/
+
+# Ignore 1blu
+.1blu/
+
+# Ignore alfahosting
+.alfahosting/
+
+# Ignore df
+.df/
+
+# Ignore dogado
+.dogado/
+
+# Ignore goneo
+.goneo/
+
+# Ignore hosteurope
+.hosteurope/
+
+# Ignore jimdo
+.jimdo/
+
+# Ignore kontent
+.kontent/
+
+# Ignore manitu
+.manitu/
+
+# Ignore netbeat
+.netbeat/
+
+# Ignore netclusive
+.netclusive/
+
+# Ignore netim
+.netim/
+
+# Ignore noez
+.noez/
+
+# Ignore one
+.one/
+
+# Ignore pcextreme
+.pcextreme/
+
+# Ignore prosite
+.prosite/
+
+# Ignore servage
+.servage/
+
+# Ignore site5
+.site5/
+
+# Ignore siteground
+.siteground/
+
+# Ignore timmehosting
+.timmehosting/
+
+# Ignore transip
+.transip/
+
+# Ignore versio
+.versio/
+
+# Ignore vimexx
+.vimexx/
+
+# Ignore webfaction
+.webfaction/
+
+# Ignore webhoster
+.webhoster/
+
+# Ignore webland
+.webland/
+
+# Ignore webnode
+.webnode/
+
+# Ignore webspace
+.webspace/
+
+# Ignore webtropia
+.webtropia/
+
+# Ignore yourhosting
+.yourhosting/
+
+# Ignore zone
+.zone/
+
+# Ignore zoneedit
+.zoneedit/
+
+# Ignore zonepark
+.zonepark/
+
+# Ignore zonevs
+.zonevs/
+
+# Ignore zoner
+.zoner/
+
+# Ignore zones
+.zones/
+
+# Ignore zonetag
+.zonetag/
+
+# Ignore zonetech
+.zonetech/
+
+# Ignore zonetld
+.zonetld/
+
+# Ignore zonetools
+.zonetools/
+
+# Ignore zonetop
+.zonetop/
+
+# Ignore zonetrader
+.zonetrader/
+
+# Ignore zonetransfer
+.zonetransfer/
+
+# Ignore zonetree
+.zonetree/
+
+# Ignore zonetrust
+.zonetrust/
+
+# Ignore zoneupdate
+.zoneupdate/
+
+# Ignore zoneview
+.zoneview/
+
+# Ignore zoneweb
+.zoneweb/
+
+# Ignore zonewhois
+.zonewhois/
+
+# Ignore zonework
+.zonework/
+
+# Ignore zoneworld
+.zoneworld/
+
+# Ignore zonex
+.zonex/
+
+# Ignore zoney
+.zoney/
+
+# Ignore zonez
+.zonez/
